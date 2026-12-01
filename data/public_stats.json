@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T12:32:36.603848+00:00",
+  "updated_at": "2026-12-01T20:03:45.689079+00:00",
   "historical_start_date": "2018-03-07",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
@@ -436,9 +436,17 @@
   "github_stats": {
     "user": "kreier",
     "public_repos": 228,
-    "total_stars": 3,
+    "total_stars": 15,
     "followers": 39,
     "recent_active_repos": [
+      {
+        "name": "timeline",
+        "html_url": "https://github.com/kreier/timeline",
+        "description": "An overview of the human history as a graph in a pdf file.",
+        "updated_at": "2026-11-30T15:06:06Z",
+        "stars": 12,
+        "language": "Python"
+      },
       {
         "name": "nr3053",
         "html_url": "https://github.com/kreier/nr3053",
@@ -510,14 +518,6 @@
         "updated_at": "2026-11-24T21:57:31Z",
         "stars": 0,
         "language": "Other"
-      },
-      {
-        "name": "ps3car",
-        "html_url": "https://github.com/kreier/ps3car",
-        "description": "Controlling a robot car with a PS3 Dualshock controller.",
-        "updated_at": "2026-11-23T14:50:31Z",
-        "stars": 0,
-        "language": "C++"
       }
     ]
   },
