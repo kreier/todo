@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-03T01:13:21.717674+00:00",
+  "updated_at": "2026-12-04T03:41:00.411953+00:00",
   "historical_start_date": "2018-03-07",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
     "total_tasks_completed": 2393,
     "average_tasks_per_month": 22.8,
-    "github_public_repos": 228,
+    "github_public_repos": 229,
     "emails_answered_this_month": 58,
     "current_open_emails": 3,
     "active_projects": 6,
@@ -435,10 +435,42 @@
   ],
   "github_stats": {
     "user": "kreier",
-    "public_repos": 228,
-    "total_stars": 15,
+    "public_repos": 229,
+    "total_stars": 68,
     "followers": 39,
     "recent_active_repos": [
+      {
+        "name": "sre",
+        "html_url": "https://github.com/kreier/sre",
+        "description": "Scaled Resolution Editor (SRE) is a tool for editing the list of GPU-scaled resolutions that are automatically added by the graphics driver. For AMD GPUs, it can also add custom VSR resolutions.",
+        "updated_at": "2026-12-03T22:03:21Z",
+        "stars": 4,
+        "language": "C++"
+      },
+      {
+        "name": "llama.cpp-jetson",
+        "html_url": "https://github.com/kreier/llama.cpp-jetson",
+        "description": "Compile llama.cpp with GPU support on the Jetson Nano 2019 with gcc 8.5 and nvcc 10.2.",
+        "updated_at": "2026-12-03T17:52:39Z",
+        "stars": 38,
+        "language": "Cuda"
+      },
+      {
+        "name": "esp32-c6",
+        "html_url": "https://github.com/kreier/esp32-c6",
+        "description": "Projects with the ESP32-C5 SuperMini in WIFI6, BLE 5.3, ZigBee and Thread/Matter.",
+        "updated_at": "2026-12-03T13:43:47Z",
+        "stars": 0,
+        "language": "C++"
+      },
+      {
+        "name": "ESP32",
+        "html_url": "https://github.com/kreier/ESP32",
+        "description": "DEVKIT V1 projects, BLE, WiFi and Robotics.",
+        "updated_at": "2026-12-03T07:58:12Z",
+        "stars": 14,
+        "language": "C++"
+      },
       {
         "name": "timeline",
         "html_url": "https://github.com/kreier/timeline",
@@ -486,38 +518,6 @@
         "updated_at": "2026-11-27T06:19:38Z",
         "stars": 0,
         "language": "Mojo"
-      },
-      {
-        "name": "julia-start",
-        "html_url": "https://github.com/kreier/julia-start",
-        "description": "First steps in Julia",
-        "updated_at": "2026-11-27T02:35:40Z",
-        "stars": 0,
-        "language": "Julia"
-      },
-      {
-        "name": "omnibot",
-        "html_url": "https://github.com/kreier/omnibot",
-        "description": "Software and description of my 3-wheeled omnidirectional robot project. Since 2020.",
-        "updated_at": "2026-11-25T16:23:56Z",
-        "stars": 0,
-        "language": "C++"
-      },
-      {
-        "name": "sre",
-        "html_url": "https://github.com/kreier/sre",
-        "description": "Scaled Resolution Editor (SRE) is a tool for editing the list of GPU-scaled resolutions that are automatically added by the graphics driver. For AMD GPUs, it can also add custom VSR resolutions.",
-        "updated_at": "2026-11-25T16:15:50Z",
-        "stars": 3,
-        "language": "C++"
-      },
-      {
-        "name": "micro-repl",
-        "html_url": "https://github.com/kreier/micro-repl",
-        "description": "A MicroPython IDE for Mobile, Desktop and the Web",
-        "updated_at": "2026-11-24T21:57:31Z",
-        "stars": 0,
-        "language": "Other"
       }
     ]
   },
