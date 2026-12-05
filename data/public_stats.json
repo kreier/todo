@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T03:41:00.411953+00:00",
+  "updated_at": "2026-12-05T11:17:28.124830+00:00",
   "historical_start_date": "2018-03-07",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
@@ -436,9 +436,17 @@
   "github_stats": {
     "user": "kreier",
     "public_repos": 229,
-    "total_stars": 68,
+    "total_stars": 69,
     "followers": 39,
     "recent_active_repos": [
+      {
+        "name": "wifi",
+        "html_url": "https://github.com/kreier/wifi",
+        "description": "Document the wifi situation on-site with a deployed ESP32 to a cloudflare and Github website.",
+        "updated_at": "2026-12-04T10:37:30Z",
+        "stars": 1,
+        "language": "TypeScript"
+      },
       {
         "name": "sre",
         "html_url": "https://github.com/kreier/sre",
@@ -510,14 +518,6 @@
         "updated_at": "2026-11-27T14:52:25Z",
         "stars": 0,
         "language": "HTML"
-      },
-      {
-        "name": "mojo-start",
-        "html_url": "https://github.com/kreier/mojo-start",
-        "description": "First programming steps in Mojo.",
-        "updated_at": "2026-11-27T06:19:38Z",
-        "stars": 0,
-        "language": "Mojo"
       }
     ]
   },
