@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-05T11:17:28.124830+00:00",
+  "updated_at": "2026-12-06T11:03:49.791477+00:00",
   "historical_start_date": "2018-03-07",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
     "total_tasks_completed": 2393,
     "average_tasks_per_month": 22.8,
-    "github_public_repos": 229,
+    "github_public_repos": 230,
     "emails_answered_this_month": 58,
     "current_open_emails": 3,
     "active_projects": 6,
@@ -435,10 +435,26 @@
   ],
   "github_stats": {
     "user": "kreier",
-    "public_repos": 229,
-    "total_stars": 69,
+    "public_repos": 230,
+    "total_stars": 70,
     "followers": 39,
     "recent_active_repos": [
+      {
+        "name": "kreier-web-app",
+        "html_url": "https://github.com/kreier/kreier-web-app",
+        "description": "Landing page for my Google Cloud Platfrom GCP projects.",
+        "updated_at": "2026-12-06T03:46:13Z",
+        "stars": 0,
+        "language": "Other"
+      },
+      {
+        "name": "llama.cpp-jetson",
+        "html_url": "https://github.com/kreier/llama.cpp-jetson",
+        "description": "Compile llama.cpp with GPU support on the Jetson Nano 2019 with gcc 8.5 and nvcc 10.2.",
+        "updated_at": "2026-12-06T01:10:14Z",
+        "stars": 39,
+        "language": "Cuda"
+      },
       {
         "name": "wifi",
         "html_url": "https://github.com/kreier/wifi",
@@ -454,14 +470,6 @@
         "updated_at": "2026-12-03T22:03:21Z",
         "stars": 4,
         "language": "C++"
-      },
-      {
-        "name": "llama.cpp-jetson",
-        "html_url": "https://github.com/kreier/llama.cpp-jetson",
-        "description": "Compile llama.cpp with GPU support on the Jetson Nano 2019 with gcc 8.5 and nvcc 10.2.",
-        "updated_at": "2026-12-03T17:52:39Z",
-        "stars": 38,
-        "language": "Cuda"
       },
       {
         "name": "esp32-c6",
@@ -510,14 +518,6 @@
         "updated_at": "2026-11-27T16:15:59Z",
         "stars": 0,
         "language": "Mojo"
-      },
-      {
-        "name": "H3C_MAGIC_RT3000",
-        "html_url": "https://github.com/kreier/H3C_MAGIC_RT3000",
-        "description": "Updated firmware for the H3C Magic RT3000 HW-B from China Mobile to OpenWRT 21.02.7 QSDK 11.5",
-        "updated_at": "2026-11-27T14:52:25Z",
-        "stars": 0,
-        "language": "HTML"
       }
     ]
   },
