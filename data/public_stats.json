@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-08T13:45:25.175609+00:00",
+  "updated_at": "2026-12-09T15:39:55.317908+00:00",
   "historical_start_date": "2018-03-07",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
     "total_tasks_completed": 2393,
     "average_tasks_per_month": 22.8,
-    "github_public_repos": 231,
+    "github_public_repos": 233,
     "emails_answered_this_month": 58,
     "current_open_emails": 3,
     "active_projects": 6,
@@ -435,10 +435,26 @@
   ],
   "github_stats": {
     "user": "kreier",
-    "public_repos": 231,
-    "total_stars": 78,
+    "public_repos": 233,
+    "total_stars": 66,
     "followers": 39,
     "recent_active_repos": [
+      {
+        "name": "googletrans-test",
+        "html_url": "https://github.com/kreier/googletrans-test",
+        "description": "Tests the python package googletrans-curl against the old py-googletrans implementation.",
+        "updated_at": "2026-12-09T06:41:15Z",
+        "stars": 0,
+        "language": "Other"
+      },
+      {
+        "name": "esp32s2",
+        "html_url": "https://github.com/kreier/esp32s2",
+        "description": "Projects with the ESP32-S2, mostly LilyGO T8 with ST7789 display - native USB, but no Bluetooth.",
+        "updated_at": "2026-12-08T15:43:53Z",
+        "stars": 0,
+        "language": "C++"
+      },
       {
         "name": "actuator",
         "html_url": "https://github.com/kreier/actuator",
@@ -502,22 +518,6 @@
         "updated_at": "2026-12-03T07:58:12Z",
         "stars": 14,
         "language": "C++"
-      },
-      {
-        "name": "timeline",
-        "html_url": "https://github.com/kreier/timeline",
-        "description": "An overview of the human history as a graph in a pdf file.",
-        "updated_at": "2026-11-30T15:06:06Z",
-        "stars": 12,
-        "language": "Python"
-      },
-      {
-        "name": "nr3053",
-        "html_url": "https://github.com/kreier/nr3053",
-        "description": "Details about the Vietel SDMC NR3053 Wifi6 router and firmwares like KeeneticOS and OpenWRT.",
-        "updated_at": "2026-11-27T17:55:59Z",
-        "stars": 0,
-        "language": "HTML"
       }
     ]
   },
