@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-09T15:39:55.317908+00:00",
+  "updated_at": "2026-12-10T17:25:08.728007+00:00",
   "historical_start_date": "2018-03-07",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
     "total_tasks_completed": 2393,
     "average_tasks_per_month": 22.8,
-    "github_public_repos": 233,
+    "github_public_repos": 234,
     "emails_answered_this_month": 58,
     "current_open_emails": 3,
     "active_projects": 6,
@@ -435,15 +435,31 @@
   ],
   "github_stats": {
     "user": "kreier",
-    "public_repos": 233,
-    "total_stars": 66,
+    "public_repos": 234,
+    "total_stars": 52,
     "followers": 39,
     "recent_active_repos": [
+      {
+        "name": "esp32c6",
+        "html_url": "https://github.com/kreier/esp32c6",
+        "description": "Projects with the ESP32-C5 SuperMini in WIFI6, BLE 5.3, ZigBee and Thread/Matter.",
+        "updated_at": "2026-12-10T15:57:26Z",
+        "stars": 0,
+        "language": "C++"
+      },
       {
         "name": "googletrans-test",
         "html_url": "https://github.com/kreier/googletrans-test",
         "description": "Tests the python package googletrans-curl against the old py-googletrans implementation.",
-        "updated_at": "2026-12-09T06:41:15Z",
+        "updated_at": "2026-12-10T08:53:15Z",
+        "stars": 0,
+        "language": "Python"
+      },
+      {
+        "name": "photo-gc",
+        "html_url": "https://github.com/kreier/photo-gc",
+        "description": "Manage my 100k+ photo collection in Google Drive with photo-gc.web.app on Firebase and Google Cloud.",
+        "updated_at": "2026-12-10T07:25:48Z",
         "stars": 0,
         "language": "Other"
       },
@@ -501,22 +517,6 @@
         "description": "Scaled Resolution Editor (SRE) is a tool for editing the list of GPU-scaled resolutions that are automatically added by the graphics driver. For AMD GPUs, it can also add custom VSR resolutions.",
         "updated_at": "2026-12-03T22:03:21Z",
         "stars": 4,
-        "language": "C++"
-      },
-      {
-        "name": "esp32-c6",
-        "html_url": "https://github.com/kreier/esp32-c6",
-        "description": "Projects with the ESP32-C5 SuperMini in WIFI6, BLE 5.3, ZigBee and Thread/Matter.",
-        "updated_at": "2026-12-03T13:43:47Z",
-        "stars": 0,
-        "language": "C++"
-      },
-      {
-        "name": "ESP32",
-        "html_url": "https://github.com/kreier/ESP32",
-        "description": "DEVKIT V1 projects, BLE, WiFi and Robotics.",
-        "updated_at": "2026-12-03T07:58:12Z",
-        "stars": 14,
         "language": "C++"
       }
     ]
