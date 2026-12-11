@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T17:25:08.728007+00:00",
+  "updated_at": "2026-12-11T18:48:23.982248+00:00",
   "historical_start_date": "2018-03-07",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
@@ -436,16 +436,40 @@
   "github_stats": {
     "user": "kreier",
     "public_repos": 234,
-    "total_stars": 52,
+    "total_stars": 48,
     "followers": 39,
     "recent_active_repos": [
       {
         "name": "esp32c6",
         "html_url": "https://github.com/kreier/esp32c6",
-        "description": "Projects with the ESP32-C5 SuperMini in WIFI6, BLE 5.3, ZigBee and Thread/Matter.",
-        "updated_at": "2026-12-10T15:57:26Z",
+        "description": "Projects with the ESP32-C6 SuperMini in WIFI6, BLE 5.3, ZigBee and Thread/Matter.",
+        "updated_at": "2026-12-11T10:40:36Z",
         "stars": 0,
         "language": "C++"
+      },
+      {
+        "name": "esp32c5",
+        "html_url": "https://github.com/kreier/esp32c5",
+        "description": "Projects with the dual-band 2.4G and 5G Wifi6 board single core RISC-V ESP32-C5",
+        "updated_at": "2026-12-11T10:39:10Z",
+        "stars": 0,
+        "language": "C++"
+      },
+      {
+        "name": "status-mk",
+        "html_url": "https://github.com/kreier/status-mk",
+        "description": "Experimental e2-micro (2 vCPUs, 1 GB memory) at status-mk.web.app with status and boilerplate.",
+        "updated_at": "2026-12-11T08:10:53Z",
+        "stars": 0,
+        "language": "HTML"
+      },
+      {
+        "name": "kreier-gc",
+        "html_url": "https://github.com/kreier/kreier-gc",
+        "description": "Landing page for my Google Cloud Platfrom GCP projects.",
+        "updated_at": "2026-12-11T07:39:51Z",
+        "stars": 0,
+        "language": "Other"
       },
       {
         "name": "googletrans-test",
@@ -480,22 +504,6 @@
         "language": "Jupyter Notebook"
       },
       {
-        "name": "status-mk",
-        "html_url": "https://github.com/kreier/status-mk",
-        "description": "Experimental e2-micro (2 vCPUs, 1 GB memory) at status-mk.web.app with status and boilerplate.",
-        "updated_at": "2026-12-07T00:55:39Z",
-        "stars": 0,
-        "language": "JavaScript"
-      },
-      {
-        "name": "kreier-web-app",
-        "html_url": "https://github.com/kreier/kreier-web-app",
-        "description": "Landing page for my Google Cloud Platfrom GCP projects.",
-        "updated_at": "2026-12-06T03:46:13Z",
-        "stars": 0,
-        "language": "Other"
-      },
-      {
         "name": "llama.cpp-jetson",
         "html_url": "https://github.com/kreier/llama.cpp-jetson",
         "description": "Compile llama.cpp with GPU support on the Jetson Nano 2019 with gcc 8.5 and nvcc 10.2.",
@@ -510,14 +518,6 @@
         "updated_at": "2026-12-04T10:37:30Z",
         "stars": 1,
         "language": "TypeScript"
-      },
-      {
-        "name": "sre",
-        "html_url": "https://github.com/kreier/sre",
-        "description": "Scaled Resolution Editor (SRE) is a tool for editing the list of GPU-scaled resolutions that are automatically added by the graphics driver. For AMD GPUs, it can also add custom VSR resolutions.",
-        "updated_at": "2026-12-03T22:03:21Z",
-        "stars": 4,
-        "language": "C++"
       }
     ]
   },
