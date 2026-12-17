@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-16T13:48:51.689211+00:00",
+  "updated_at": "2026-12-17T08:59:48.996236+00:00",
   "historical_start_date": "2018-03-07",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
     "total_tasks_completed": 2393,
     "average_tasks_per_month": 22.8,
-    "github_public_repos": 235,
+    "github_public_repos": 236,
     "emails_answered_this_month": 58,
     "current_open_emails": 3,
     "active_projects": 6,
@@ -435,10 +435,18 @@
   ],
   "github_stats": {
     "user": "kreier",
-    "public_repos": 235,
+    "public_repos": 236,
     "total_stars": 87,
     "followers": 39,
     "recent_active_repos": [
+      {
+        "name": "fs",
+        "html_url": "https://github.com/kreier/fs",
+        "description": "A scripture and comment to discuss for a field service meeting. Multi-language.",
+        "updated_at": "2026-12-17T07:31:48Z",
+        "stars": 0,
+        "language": "JavaScript"
+      },
       {
         "name": "phumysolar",
         "html_url": "https://github.com/kreier/phumysolar",
@@ -510,14 +518,6 @@
         "updated_at": "2026-12-10T07:25:48Z",
         "stars": 0,
         "language": "Other"
-      },
-      {
-        "name": "esp32s2",
-        "html_url": "https://github.com/kreier/esp32s2",
-        "description": "Projects with the ESP32-S2, mostly LilyGO T8 with ST7789 display - native USB, but no Bluetooth.",
-        "updated_at": "2026-12-08T15:43:53Z",
-        "stars": 0,
-        "language": "C++"
       }
     ]
   },
