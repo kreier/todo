@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-17T08:59:48.996236+00:00",
+  "updated_at": "2026-12-18T08:57:34.051375+00:00",
   "historical_start_date": "2018-03-07",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
     "total_tasks_completed": 2393,
     "average_tasks_per_month": 22.8,
-    "github_public_repos": 236,
+    "github_public_repos": 238,
     "emails_answered_this_month": 58,
     "current_open_emails": 3,
     "active_projects": 6,
@@ -435,10 +435,26 @@
   ],
   "github_stats": {
     "user": "kreier",
-    "public_repos": 236,
+    "public_repos": 238,
     "total_stars": 87,
     "followers": 39,
     "recent_active_repos": [
+      {
+        "name": "synchronator",
+        "html_url": "https://github.com/kreier/synchronator",
+        "description": "Helper to syncronize several locations of documentation and data collection.",
+        "updated_at": "2026-12-18T02:11:58Z",
+        "stars": 0,
+        "language": "Other"
+      },
+      {
+        "name": "projects",
+        "html_url": "https://github.com/kreier/projects",
+        "description": "Overview of my various projects with a public statistics overview and managing backend.",
+        "updated_at": "2026-12-18T02:10:02Z",
+        "stars": 0,
+        "language": "Other"
+      },
       {
         "name": "fs",
         "html_url": "https://github.com/kreier/fs",
@@ -502,22 +518,6 @@
         "updated_at": "2026-12-11T08:10:53Z",
         "stars": 0,
         "language": "HTML"
-      },
-      {
-        "name": "googletrans-test",
-        "html_url": "https://github.com/kreier/googletrans-test",
-        "description": "Tests the python package googletrans-curl against the old py-googletrans implementation.",
-        "updated_at": "2026-12-10T08:53:15Z",
-        "stars": 0,
-        "language": "Python"
-      },
-      {
-        "name": "photo-gc",
-        "html_url": "https://github.com/kreier/photo-gc",
-        "description": "Manage my 100k+ photo collection in Google Drive with photo-gc.web.app on Firebase and Google Cloud.",
-        "updated_at": "2026-12-10T07:25:48Z",
-        "stars": 0,
-        "language": "Other"
       }
     ]
   },
