@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T08:45:16.801807+00:00",
+  "updated_at": "2026-12-20T08:49:55.369404+00:00",
   "historical_start_date": "2018-03-07",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
@@ -436,14 +436,22 @@
   "github_stats": {
     "user": "kreier",
     "public_repos": 238,
-    "total_stars": 87,
+    "total_stars": 88,
     "followers": 39,
     "recent_active_repos": [
+      {
+        "name": "cru",
+        "html_url": "https://github.com/kreier/cru",
+        "description": "Custom Resolution Utility",
+        "updated_at": "2026-12-19T17:38:20Z",
+        "stars": 48,
+        "language": "C++"
+      },
       {
         "name": "synchronator",
         "html_url": "https://github.com/kreier/synchronator",
         "description": "Helper to syncronize several locations of documentation and data collection.",
-        "updated_at": "2026-12-18T02:11:58Z",
+        "updated_at": "2026-12-19T17:24:52Z",
         "stars": 0,
         "language": "Other"
       },
@@ -470,14 +478,6 @@
         "updated_at": "2026-12-14T08:37:08Z",
         "stars": 0,
         "language": "JavaScript"
-      },
-      {
-        "name": "cru",
-        "html_url": "https://github.com/kreier/cru",
-        "description": "Custom Resolution Utility",
-        "updated_at": "2026-12-13T06:59:27Z",
-        "stars": 47,
-        "language": "C++"
       },
       {
         "name": "kreier-gc",
