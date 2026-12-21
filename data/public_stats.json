@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T15:26:10.712920+00:00",
+  "updated_at": "2026-12-21T16:25:35.789878+00:00",
   "historical_start_date": "2018-03-07",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
@@ -440,6 +440,14 @@
     "followers": 39,
     "recent_active_repos": [
       {
+        "name": "photo-gc",
+        "html_url": "https://github.com/kreier/photo-gc",
+        "description": "Manage my 100k+ photo collection in Google Drive with photo-gc.web.app on Firebase and Google Cloud.",
+        "updated_at": "2026-12-21T16:23:07Z",
+        "stars": 0,
+        "language": "Python"
+      },
+      {
         "name": "managing-state",
         "html_url": "https://github.com/kreier/managing-state",
         "description": "Unit 2: Managing State",
@@ -462,14 +470,6 @@
         "updated_at": "2026-12-21T08:55:36Z",
         "stars": 0,
         "language": "Other"
-      },
-      {
-        "name": "photo-gc",
-        "html_url": "https://github.com/kreier/photo-gc",
-        "description": "Manage my 100k+ photo collection in Google Drive with photo-gc.web.app on Firebase and Google Cloud.",
-        "updated_at": "2026-12-21T08:34:41Z",
-        "stars": 0,
-        "language": "HTML"
       },
       {
         "name": "status-api",
@@ -526,5 +526,11 @@
     "Code & GitHub Projects": 520,
     "Email & Correspondence": 410,
     "Home & Organization": 210
+  },
+  "drive_sync": {
+    "file_count": 2,
+    "folder_count": 0,
+    "markdown_count": 1,
+    "last_synced_at": "2026-12-21T16:25:35.789862+00:00"
   }
 }
