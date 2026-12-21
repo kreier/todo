@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-20T08:49:55.369404+00:00",
+  "updated_at": "2026-12-21T09:51:59.824815+00:00",
   "historical_start_date": "2018-03-07",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
     "total_tasks_completed": 2393,
     "average_tasks_per_month": 22.8,
-    "github_public_repos": 238,
+    "github_public_repos": 239,
     "emails_answered_this_month": 58,
     "current_open_emails": 3,
     "active_projects": 6,
@@ -435,10 +435,66 @@
   ],
   "github_stats": {
     "user": "kreier",
-    "public_repos": 238,
-    "total_stars": 88,
+    "public_repos": 239,
+    "total_stars": 70,
     "followers": 39,
     "recent_active_repos": [
+      {
+        "name": "micro-repl",
+        "html_url": "https://github.com/kreier/micro-repl",
+        "description": "A MicroPython IDE for Mobile, Desktop and the Web",
+        "updated_at": "2026-12-21T09:14:16Z",
+        "stars": 0,
+        "language": "Kotlin"
+      },
+      {
+        "name": "notes",
+        "html_url": "https://github.com/kreier/notes",
+        "description": "Second attempt on Obsidian",
+        "updated_at": "2026-12-21T08:55:36Z",
+        "stars": 0,
+        "language": "Other"
+      },
+      {
+        "name": "photo-gc",
+        "html_url": "https://github.com/kreier/photo-gc",
+        "description": "Manage my 100k+ photo collection in Google Drive with photo-gc.web.app on Firebase and Google Cloud.",
+        "updated_at": "2026-12-21T08:34:41Z",
+        "stars": 0,
+        "language": "HTML"
+      },
+      {
+        "name": "status-api",
+        "html_url": "https://github.com/kreier/status-api",
+        "description": "Creates and monitors an api for my github projects.",
+        "updated_at": "2026-12-21T08:29:41Z",
+        "stars": 0,
+        "language": "Python"
+      },
+      {
+        "name": "actuator",
+        "html_url": "https://github.com/kreier/actuator",
+        "description": "robot actuator module",
+        "updated_at": "2026-12-21T06:20:36Z",
+        "stars": 8,
+        "language": "Jupyter Notebook"
+      },
+      {
+        "name": "synchronator",
+        "html_url": "https://github.com/kreier/synchronator",
+        "description": "Helper to syncronize several locations of documentation and data collection.",
+        "updated_at": "2026-12-21T05:43:01Z",
+        "stars": 0,
+        "language": "Mojo"
+      },
+      {
+        "name": "esp32",
+        "html_url": "https://github.com/kreier/esp32",
+        "description": "DEVKIT V1 projects, BLE, WiFi and Robotics.",
+        "updated_at": "2026-12-21T04:08:39Z",
+        "stars": 14,
+        "language": "C++"
+      },
       {
         "name": "cru",
         "html_url": "https://github.com/kreier/cru",
@@ -446,14 +502,6 @@
         "updated_at": "2026-12-19T17:38:20Z",
         "stars": 48,
         "language": "C++"
-      },
-      {
-        "name": "synchronator",
-        "html_url": "https://github.com/kreier/synchronator",
-        "description": "Helper to syncronize several locations of documentation and data collection.",
-        "updated_at": "2026-12-19T17:24:52Z",
-        "stars": 0,
-        "language": "Other"
       },
       {
         "name": "projects",
@@ -470,54 +518,6 @@
         "updated_at": "2026-12-17T07:31:48Z",
         "stars": 0,
         "language": "JavaScript"
-      },
-      {
-        "name": "phumysolar",
-        "html_url": "https://github.com/kreier/phumysolar",
-        "description": "Solar station in Phu My Hung since 2020.",
-        "updated_at": "2026-12-14T08:37:08Z",
-        "stars": 0,
-        "language": "JavaScript"
-      },
-      {
-        "name": "kreier-gc",
-        "html_url": "https://github.com/kreier/kreier-gc",
-        "description": "Landing page for my Google Cloud Platfrom GCP projects.",
-        "updated_at": "2026-12-12T08:56:47Z",
-        "stars": 0,
-        "language": "JavaScript"
-      },
-      {
-        "name": "llama.cpp-jetson",
-        "html_url": "https://github.com/kreier/llama.cpp-jetson",
-        "description": "Compile llama.cpp with GPU support on the Jetson Nano 2019 with gcc 8.5 and nvcc 10.2.",
-        "updated_at": "2026-12-11T21:02:10Z",
-        "stars": 40,
-        "language": "Cuda"
-      },
-      {
-        "name": "esp32c6",
-        "html_url": "https://github.com/kreier/esp32c6",
-        "description": "Projects with the ESP32-C6 SuperMini in WIFI6, BLE 5.3, ZigBee and Thread/Matter.",
-        "updated_at": "2026-12-11T10:40:36Z",
-        "stars": 0,
-        "language": "C++"
-      },
-      {
-        "name": "esp32c5",
-        "html_url": "https://github.com/kreier/esp32c5",
-        "description": "Projects with the dual-band 2.4G and 5G Wifi6 board single core RISC-V ESP32-C5",
-        "updated_at": "2026-12-11T10:39:10Z",
-        "stars": 0,
-        "language": "C++"
-      },
-      {
-        "name": "status-mk",
-        "html_url": "https://github.com/kreier/status-mk",
-        "description": "Experimental e2-micro (2 vCPUs, 1 GB memory) at status-mk.web.app with status and boilerplate.",
-        "updated_at": "2026-12-11T08:10:53Z",
-        "stars": 0,
-        "language": "HTML"
       }
     ]
   },
