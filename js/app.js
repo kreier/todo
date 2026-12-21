@@ -464,20 +464,20 @@ class Application {
           <div class="folder-header-details">
             <div class="folder-title-row">
               <span class="folder-name-title">📁 ${this.escapeHtml(folderName)}</span>
-              <span class="badge ${hasDrive ? 'badge-success' : 'badge-warning'}">${hasDrive ? 'Drive Connected' : 'Reconnect Drive to Browse'}</span>
+              <span class="badge ${hasDrive ? 'badge-success' : 'badge-subtle'}">${hasDrive ? 'Browser Drive Connected' : 'Service Account Mode (No Browser Drive Access)'}</span>
             </div>
             <div class="folder-meta-row">
               ${folderId ? `<span>Folder ID: <code>${this.escapeHtml(folderId)}</code></span>` : ''}
               ${folderUrl ? `<span>• <a href="${folderUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);">Open in Google Drive ↗</a></span>` : ''}
             </div>
             <p class="text-sm text-muted" style="margin-top: 0.35rem;">
-              Tasks and links are saved in <strong>Cloud Firestore</strong> (always synced). Connect Google Drive here to upload receipts, browse files, or pick existing documents to link directly onto tasks.
+              Tasks, bills, notes, and linked document URLs sync via <strong>Cloud Firestore</strong>, and your shared Drive folder is scanned in the background by the <strong>service account</strong>. Browser Drive permission is <strong>optional</strong> — only needed if you want to browse, pick, or upload files directly from this tab.
             </p>
           </div>
           <div class="btn-group-sm">
-            ${!hasDrive ? `<button class="btn btn-primary btn-sm" onclick="App.reconnectDrive()">Reconnect Drive</button>` : ''}
-            <button class="btn btn-secondary btn-sm" onclick="App.openFolderPickerModal()">
-              📂 Switch / Select Folder
+            ${!hasDrive ? `<button class="btn btn-secondary btn-sm" onclick="App.reconnectDrive()">Optional: Connect Browser Drive</button>` : ''}
+            <button class="btn btn-ghost btn-sm" onclick="App.openFolderPickerModal()">
+              📂 Folder Settings
             </button>
           </div>
         `;
@@ -565,8 +565,9 @@ class Application {
     if (!window.Auth.hasDriveAccess()) {
       container.innerHTML = `
         <div class="empty-state">
-          <p>Your Google Drive access token expired (Firebase login stays active).</p>
-          <button class="btn btn-primary btn-sm" style="margin-top: 0.75rem;" onclick="App.reconnectDrive()">Reconnect Google Drive</button>
+          <p>Normal sign-in no longer requests browser access to your Google Drive.</p>
+          <p class="text-sm text-muted" style="margin-top: 0.35rem;">Your shared folder is handled by the background service account. Pasting Drive/Docs URLs onto tasks works with no extra permissions.</p>
+          <button class="btn btn-secondary btn-sm" style="margin-top: 0.75rem;" onclick="App.reconnectDrive()">Optional: Grant Browser Drive Access (<code>drive.file</code>)</button>
         </div>
       `;
       return;

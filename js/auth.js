@@ -166,15 +166,12 @@ class AuthManager {
     if (window.Store?.isReady?.()) {
       const fbAuth = window.Store.getAuth();
       const provider = new firebase.auth.GoogleAuthProvider();
-      provider.addScope(window.CONFIG.DRIVE_SCOPE);
+      // Basic identity only (name/email/photo) — no Google Drive scope requested at sign-in.
+      // Drive access is requested only on demand via ensureDriveToken() if you click a Drive action.
       provider.setCustomParameters({ prompt: 'select_account' });
 
       try {
         const result = await fbAuth.signInWithPopup(provider);
-        const token = result?.credential?.accessToken;
-        if (token) {
-          this.saveDriveToken(token, 3500);
-        }
         window.App?.showToast(`Signed in as ${result.user?.displayName || result.user?.email}`, 'success');
       } catch (err) {
         console.error('Firebase Google Sign-In failed:', err);
