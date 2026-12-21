@@ -1,0 +1,49 @@
+name: Deploy Firebase Hosting & Rules
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy-firebase:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FIREBASE_SECRET: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Firebase secret configuration
+        if: env.HAS_FIREBASE_SECRET != 'true'
+        run: |
+          echo "::notice::FIREBASE_SERVICE_ACCOUNT secret is not configured yet. Skipping Firebase Hosting & Firestore rules deployment."
+          echo "See README.md for setup instructions for project todo-kreier."
+
+      - name: Deploy Hosting to todo-kreier.web.app
+        if: env.HAS_FIREBASE_SECRET == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: todo-kreier
+          channelId: live
+
+      - name: Deploy Firestore security rules & indexes
+        if: env.HAS_FIREBASE_SECRET == 'true'
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          CRED_FILE="$(mktemp)"
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$CRED_FILE"
+          export GOOGLE_APPLICATION_CREDENTIALS="$CRED_FILE"
+          npx --yes firebase-tools deploy --only firestore:rules,firestore:indexes --project todo-kreier --non-interactive
+          rm -f "$CRED_FILE"

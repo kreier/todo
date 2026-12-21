@@ -12,6 +12,21 @@ class StatsManager {
   }
 
   async loadPublicStats() {
+    // 1. Try Firestore public/stats if Firebase is initialized (fresh Spark-plan stats)
+    if (window.Store?.isReady?.()) {
+      try {
+        const fsStats = await window.Store.loadPublicStats();
+        if (fsStats && fsStats.metrics) {
+          this.data = fsStats;
+          this.renderAll();
+          return;
+        }
+      } catch (e) {
+        console.warn('Could not load public stats from Firestore, falling back to JSON:', e);
+      }
+    }
+
+    // 2. Fallback to static data/public_stats.json (identical on GitHub Pages and Firebase Hosting)
     try {
       const res = await fetch(window.CONFIG.PUBLIC_STATS_URL + '?v=' + Date.now());
       if (res.ok) {
@@ -24,6 +39,10 @@ class StatsManager {
       console.warn('Error loading public stats:', e);
       this.data = this.getFallbackStats();
     }
+    this.renderAll();
+  }
+
+  renderAll() {
     this.renderKPIs();
     this.renderCharts();
     this.renderGithubRepos();
@@ -35,7 +54,7 @@ class StatsManager {
       updated_at: new Date().toISOString(),
       historical_start_date: "2018-03-07",
       metrics: {
-        total_tasks_completed": 2393,
+        total_tasks_completed: 2393,
         average_tasks_per_month: 22.8,
         github_public_repos: 215,
         emails_answered_this_month: 58,
@@ -79,7 +98,10 @@ class StatsManager {
     const updateTimeEl = document.getElementById('stats-updated-time');
     if (updateTimeEl && this.data.updated_at) {
       const dt = new Date(this.data.updated_at);
-      updateTimeEl.textContent = `Updated: ${dt.toLocaleDateString()} ${dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+      const driveSuffix = typeof this.data.drive_sync?.file_count === 'number'
+        ? ` • ${this.data.drive_sync.file_count} shared Drive items indexed`
+        : '';
+      updateTimeEl.textContent = `Updated: ${dt.toLocaleDateString()} ${dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}${driveSuffix}`;
     }
   }
 

@@ -15,11 +15,105 @@ class DriveManager {
   }
 
   async getHeaders() {
-    const token = window.Auth?.getAccessToken();
-    if (!token) throw new Error('Not authenticated with Google');
+    const token = window.Auth?.getAccessToken() || await window.Auth?.ensureDriveToken?.();
+    if (!token) throw new Error('Not authenticated with Google Drive');
     return {
       Authorization: `Bearer ${token}`
     };
+  }
+
+  /**
+   * Classify a pasted or picked document URL into a friendly label & icon
+   */
+  classifyLink(url, mimeType = '') {
+    const u = (url || '').toLowerCase();
+    const m = (mimeType || '').toLowerCase();
+    if (m.includes('folder') || u.includes('/drive/folders/')) {
+      return { label: 'Drive Folder', icon: '📁', isDrive: true };
+    }
+    if (m.includes('spreadsheet') || u.includes('docs.google.com/spreadsheets')) {
+      return { label: 'Google Sheet', icon: '📊', isDrive: true };
+    }
+    if (m.includes('document') || u.includes('docs.google.com/document')) {
+      return { label: 'Google Doc', icon: '📄', isDrive: true };
+    }
+    if (m.includes('presentation') || u.includes('docs.google.com/presentation')) {
+      return { label: 'Google Slides', icon: '📽️', isDrive: true };
+    }
+    if (m.includes('pdf') || u.endsWith('.pdf')) {
+      return { label: 'PDF', icon: '📕', isDrive: u.includes('drive.google.com') };
+    }
+    if (u.includes('drive.google.com') || u.includes('docs.google.com')) {
+      return { label: 'Google Drive', icon: '📎', isDrive: true };
+    }
+    return { label: 'Link', icon: '🔗', isDrive: false };
+  }
+
+  /**
+   * Google Drive Picker API: pick ANY existing file or folder to link into a ToDo item.
+   * Selecting a file with drive.file scope grants this app access to that specific file
+   * and returns its direct web URL so your browser login opens it in one click.
+   */
+  async openFilePicker(onSelectCallback) {
+    if (!window.Auth?.isSignedIn()) {
+      window.App?.showToast('Please sign in with Google first.', 'warning');
+      return;
+    }
+
+    let token;
+    try {
+      token = window.Auth.getAccessToken() || await window.Auth.ensureDriveToken();
+    } catch (err) {
+      window.App?.showToast(err.message || 'Could not authorize Google Drive.', 'warning');
+      return;
+    }
+
+    const apiKey = window.CONFIG.GOOGLE_API_KEY
+      || localStorage.getItem(window.CONFIG.STORAGE_KEYS.API_KEY)
+      || window.Store?.getActiveConfig?.()?.apiKey
+      || '';
+
+    const launch = () => {
+      try {
+        const docsView = new google.picker.DocsView()
+          .setIncludeFolders(true)
+          .setSelectFolderEnabled(true);
+
+        const builder = new google.picker.PickerBuilder()
+          .addView(docsView)
+          .setOAuthToken(token)
+          .setTitle('Link a Google Drive Document or Folder')
+          .setCallback((data) => {
+            if (data[google.picker.Response.ACTION] === google.picker.Action.PICKED) {
+              const doc = data[google.picker.Response.DOCUMENTS][0];
+              const fileId = doc[google.picker.Document.ID];
+              const name = doc[google.picker.Document.NAME];
+              const mimeType = doc[google.picker.Document.MIME_TYPE] || '';
+              const url = doc[google.picker.Document.URL]
+                || (mimeType === 'application/vnd.google-apps.folder'
+                  ? `https://drive.google.com/drive/folders/${fileId}`
+                  : `https://drive.google.com/file/d/${fileId}/view`);
+              if (onSelectCallback) {
+                onSelectCallback({ id: fileId, title: name, url, mimeType, source: 'drive' });
+              }
+            }
+          });
+
+        if (apiKey) builder.setDeveloperKey(apiKey);
+        builder.build().setVisible(true);
+      } catch (e) {
+        console.warn('Google File Picker failed:', e);
+        window.App?.showToast('Google Picker unavailable — paste a Drive/Docs URL directly below.', 'warning');
+      }
+    };
+
+    if (typeof google !== 'undefined' && google.picker) {
+      launch();
+    } else if (typeof gapi !== 'undefined') {
+      gapi.load('picker', { callback: launch });
+    } else {
+      window.App?.showToast('Google Picker script not loaded — paste a Drive URL directly.', 'warning');
+    }
   }
 
   /**
@@ -191,8 +285,17 @@ class DriveManager {
       return;
     }
 
-    const token = window.Auth.getAccessToken();
-    const apiKey = window.CONFIG.GOOGLE_API_KEY || localStorage.getItem(window.CONFIG.STORAGE_KEYS.API_KEY) || '';
+    let token;
+    try {
+      token = window.Auth.getAccessToken() || await window.Auth.ensureDriveToken();
+    } catch (err) {
+      window.App?.showToast(err.message || 'Could not authorize Google Drive.', 'warning');
+      return;
+    }
+    const apiKey = window.CONFIG.GOOGLE_API_KEY
+      || localStorage.getItem(window.CONFIG.STORAGE_KEYS.API_KEY)
+      || window.Store?.getActiveConfig?.()?.apiKey
+      || '';
 
     // If Google Picker API script is ready
     if (typeof google !== 'undefined' && google.picker) {

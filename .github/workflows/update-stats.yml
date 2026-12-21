@@ -10,6 +10,7 @@ on:
       - main
     paths:
       - 'scripts/update_stats.py'
+      - 'scripts/sync_drive_and_firestore.py'
 
 permissions:
   contents: write
@@ -17,6 +18,8 @@ permissions:
 jobs:
   update-stats:
     runs-on: ubuntu-latest
+    env:
+      HAS_CLOUD_SECRETS: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON != '' || secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,6 +35,20 @@ jobs:
           GITHUB_USER: kreier
         run: |
           python scripts/update_stats.py
+
+      - name: Install optional Drive / Firestore sync dependencies
+        if: env.HAS_CLOUD_SECRETS == 'true'
+        run: |
+          pip install -r scripts/requirements.txt
+
+      - name: Sync shared Google Drive folder counts & publish public/stats to Firestore
+        if: env.HAS_CLOUD_SECRETS == 'true'
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          DRIVE_SHARED_FOLDER_ID: ${{ secrets.DRIVE_SHARED_FOLDER_ID }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          python scripts/sync_drive_and_firestore.py
 
       - name: Commit and push if changed
         run: |

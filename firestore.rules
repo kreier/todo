@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Public read-only aggregated statistics & future heatmap data.
+    // Written only by GitHub Actions using a service account (bypasses rules).
+    match /public/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Helper: signed-in user accessing only their own document subtree.
+    // To lock the entire database to a single owner account, replace this with:
+    //   return request.auth != null
+    //       && request.auth.uid == userId
+    //       && request.auth.token.email_verified == true
+    //       && request.auth.token.email == 'your-email@gmail.com';
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Private application state (recurring bills, active tasks, email queue,
+    // projects, and linked Google Drive document metadata/URLs).
+    match /users/{userId}/app/{docId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Historical notes stored as separate documents so large archives
+    // (171+ Apple Notes since 2018) never exceed Firestore's 1 MiB doc limit.
+    match /users/{userId}/notes/{noteId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Default deny everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

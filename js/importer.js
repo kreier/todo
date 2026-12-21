@@ -210,7 +210,16 @@ class MarkdownImporter {
       }
     }
 
-    // Save merged database to Drive
+    // Store imported notes in Firestore subcollection when signed into Firebase
+    if (addToArchive && addedNotesCount > 0 && window.Auth?.getMode?.() === 'firebase' && window.Auth?.getUid?.() && window.Store?.isReady?.()) {
+      try {
+        await window.Store.saveNotesBatch(window.Auth.getUid(), this.parsedNotes);
+      } catch (e) {
+        console.warn('Firestore notes batch save warning:', e);
+      }
+    }
+
+    // Save state to Firestore / Drive
     await window.App.savePrivateData();
     window.App.renderAllViews();
 

@@ -271,20 +271,39 @@ class TasksManager {
 
     container.innerHTML = filtered.map(t => {
       const isDone = t.status === 'done';
+      const links = Array.isArray(t.links) ? t.links : [];
+      const linksHtml = links.length > 0
+        ? `<div class="doc-links-row">
+            ${links.map(l => {
+              const info = window.Drive?.classifyLink?.(l.url, l.mimeType) || { icon: '🔗', label: 'Link' };
+              const safeUrl = this.sanitizeUrl(l.url);
+              return `<span class="doc-link-chip">
+                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" title="${this.escapeHtml(info.label + ': ' + l.url)}">${info.icon} ${this.escapeHtml(l.title || info.label)}</a>
+                <button type="button" class="doc-link-remove" onclick="Tasks.removeTaskLink('${t.id}', '${l.id}')" title="Remove link">&times;</button>
+              </span>`;
+            }).join('')}
+          </div>`
+        : '';
       return `
         <div class="task-row ${isDone ? 'is-done' : ''}" data-id="${t.id}">
           <input type="checkbox" class="task-checkbox" ${isDone ? 'checked' : ''} onchange="Tasks.toggleTaskStatus('${t.id}')">
           <div class="task-info">
             <span class="task-text">${this.escapeHtml(t.title)}</span>
+            ${linksHtml}
             <div class="task-badges">
               ${t.category ? `<span class="badge badge-subtle">${this.escapeHtml(t.category)}</span>` : ''}
               ${t.priority ? `<span class="badge badge-priority-${t.priority}">${t.priority}</span>` : ''}
               ${t.due_date ? `<span class="task-due-date">📅 Due ${t.due_date}</span>` : ''}
             </div>
           </div>
-          <button class="btn btn-xs btn-ghost text-danger" onclick="Tasks.deleteTask('${t.id}')" title="Delete">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-          </button>
+          <div class="task-row-actions">
+            <button class="btn btn-xs btn-ghost" onclick="App.openLinkDocModal('task', '${t.id}')" title="Link Google Drive document or URL">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+            </button>
+            <button class="btn btn-xs btn-ghost text-danger" onclick="Tasks.deleteTask('${t.id}')" title="Delete">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </button>
+          </div>
         </div>
       `;
     }).join('');
@@ -334,6 +353,42 @@ class TasksManager {
     data.active_tasks = data.active_tasks.filter(t => t.id !== taskId);
     window.App?.savePrivateData();
     this.renderActiveTasks();
+  }
+
+  addTaskLink(taskId, linkObj) {
+    const data = window.App?.getPrivateData();
+    const task = data?.active_tasks?.find(t => t.id === taskId);
+    if (!task || !linkObj?.url) return false;
+    if (!Array.isArray(task.links)) task.links = [];
+    task.links.push({
+      id: linkObj.id || ('lnk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+      title: linkObj.title || linkObj.url,
+      url: linkObj.url,
+      mimeType: linkObj.mimeType || '',
+      source: linkObj.source || 'url',
+      driveFileId: linkObj.driveFileId || null
+    });
+    window.App?.savePrivateData();
+    this.renderActiveTasks();
+    return true;
+  }
+
+  removeTaskLink(taskId, linkId) {
+    const data = window.App?.getPrivateData();
+    const task = data?.active_tasks?.find(t => t.id === taskId);
+    if (!task || !Array.isArray(task.links)) return;
+    task.links = task.links.filter(l => l.id !== linkId);
+    window.App?.savePrivateData();
+    this.renderActiveTasks();
+  }
+
+  sanitizeUrl(url) {
+    if (!url || typeof url !== 'string') return '#';
+    const trimmed = url.trim();
+    if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
+      return this.escapeHtml(trimmed);
+    }
+    return '#';
   }
 
   setTaskFilter(filter) {
@@ -395,14 +450,19 @@ class TasksManager {
     const data = window.App?.getPrivateData();
     if (!data.historical_notes) data.historical_notes = [];
 
-    data.historical_notes.unshift({
+    const note = {
       id: 'note-' + Date.now(),
       date,
       title: title.trim(),
       content: content.trim(),
       tags: tagsStr.split(',').map(s => s.trim()).filter(Boolean)
-    });
+    };
+    data.historical_notes.unshift(note);
 
+    // Save individual note doc in Firestore so large archives never hit the 1 MiB limit
+    if (window.Auth?.getMode?.() === 'firebase' && window.Auth?.getUid?.() && window.Store?.isReady?.()) {
+      window.Store.saveNote(window.Auth.getUid(), note).catch((e) => console.warn('Note save error:', e));
+    }
     window.App?.savePrivateData();
     this.renderHistoricalNotes();
     window.App?.showToast('Note saved.', 'success');

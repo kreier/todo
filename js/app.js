@@ -1,51 +1,103 @@
 /**
  * Main Application Orchestrator for Kreier ToDo
- * Coordinates Authentication, Google Drive Sync, Local Storage, and UI Views.
+ * Coordinates Firebase Auth + Cloud Firestore (primary on Spark plan),
+ * Google Drive document linking/browsing, Local Storage cache, and PWA install.
  */
 
 class Application {
   constructor() {
     this.privateData = null;
     this.activeTab = 'stats';
-    this.syncStatus = 'idle'; // 'idle', 'syncing', 'synced', 'error'
+    this.syncStatus = 'idle'; // 'local', 'syncing', 'synced', 'error'
     this.driveFiles = [];
     this.pendingImportResult = null;
+    this.linkModalTarget = null; // { kind: 'task'|'recurring', id: string }
+    this.deferredInstallPrompt = null;
   }
 
   async init() {
     // 1. Initialize Theme
     this.initTheme();
 
-    // 2. Load Public Statistics
+    // 2. Register PWA Service Worker & install prompt
+    this.initPwa();
+
+    // 3. Load Local Private Data Cache (instant render before network resolves)
+    this.loadLocalPrivateData();
+
+    // 4. Setup Global Event Handlers
+    this.setupEventListeners();
+
+    // 5. Render initial UI immediately (public stats + local/cached state)
+    this.updateActiveFolderUI();
+    this.renderAllViews();
+
+    // 6. Initialize Firebase (Hosting auto-config, js/firebase-config.js, or Settings override)
+    const firebaseReady = await window.Store?.init?.();
+
+    // 7. Load Public Statistics (Firestore public/stats if available, else data/public_stats.json)
     if (window.Stats) {
       window.Stats.loadPublicStats();
     }
 
-    // 3. Load Private Data from Local Storage or Defaults
-    this.loadLocalPrivateData();
-
-    // 4. Setup Authentication and Listeners
-    window.Auth?.onAuthChange(async ({ signedIn, user }) => {
-      this.updateAuthUI(signedIn, user);
+    // 8. Wire Auth listener before attaching Firebase / GIS
+    window.Auth?.onAuthChange(async ({ signedIn, user, mode }) => {
+      this.updateAuthUI(signedIn, user, mode);
       this.updateActiveFolderUI();
-      if (signedIn) {
+      if (signedIn && mode === 'firebase') {
+        await this.syncFromFirestore();
+      } else if (signedIn && mode === 'gis') {
         await this.syncFromGoogleDrive();
       } else {
+        window.Store?.stopSubscriptions?.();
+        this.setSyncStatus('local');
         this.renderAllViews();
       }
     });
 
-    // 5. Initialize Google Identity Services
+    if (firebaseReady) {
+      window.Auth.initFirebaseAuth();
+    }
+
+    // Also initialize GIS token client if a Client ID is configured (optional Drive token refresh)
     if (window.Auth) {
       await window.Auth.initGis();
     }
+  }
 
-    // 6. Setup Global Event Handlers
-    this.setupEventListeners();
+  // --- PWA Registration & Smartphone Install ---
+  initPwa() {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('sw.js').catch((err) => {
+        console.warn('Service worker registration failed:', err);
+      });
+    }
 
-    // 7. Initial View Render & Folder UI
-    this.updateActiveFolderUI();
-    this.renderAllViews();
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      this.deferredInstallPrompt = e;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      this.deferredInstallPrompt = null;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.style.display = 'none';
+      this.showToast('✓ "ToDo" installed to your home screen!', 'success');
+    });
+  }
+
+  async promptInstallPwa() {
+    if (!this.deferredInstallPrompt) {
+      this.showToast('On iOS Safari: tap Share → Add to Home Screen to install "ToDo".', 'info');
+      return;
+    }
+    this.deferredInstallPrompt.prompt();
+    await this.deferredInstallPrompt.userChoice;
+    this.deferredInstallPrompt = null;
+    const btn = document.getElementById('pwa-install-btn');
+    if (btn) btn.style.display = 'none';
   }
 
   // --- Theme Management ---
@@ -67,21 +119,20 @@ class Application {
     const btn = document.getElementById('theme-toggle-btn');
     if (btn) {
       btn.innerHTML = theme === 'dark'
-        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>'
-        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+        ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>'
+        : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
     }
   }
 
-  // --- Private Data Storage & Google Drive Sync ---
+  // --- Private Data Storage (Firestore Primary + Local Cache + Optional Drive Sync) ---
   loadLocalPrivateData() {
     try {
       const stored = localStorage.getItem(window.CONFIG.STORAGE_KEYS.PRIVATE_DATA);
       if (stored) {
         this.privateData = JSON.parse(stored);
       } else {
-        // Initialize with default template structure
         this.privateData = {
-          version: '1.0',
+          version: '2.0',
           recurring_tasks: window.Recurring?.getDefaultRecurringTasks() || [],
           ...(window.Tasks?.getDefaultData() || {})
         };
@@ -108,18 +159,92 @@ class Application {
   async savePrivateData() {
     this.saveLocalPrivateData();
 
-    if (window.Auth?.isSignedIn() && window.Drive) {
+    // Primary: Cloud Firestore (persistent login, real-time cross-device sync, Spark plan)
+    if (window.Auth?.getMode?.() === 'firebase' && window.Auth?.getUid?.() && window.Store?.isReady?.()) {
+      this.setSyncStatus('syncing');
+      try {
+        await window.Store.saveState(window.Auth.getUid(), this.privateData);
+        this.setSyncStatus('synced', 'firebase');
+      } catch (err) {
+        console.error('Firestore save error:', err);
+        this.setSyncStatus('error');
+        this.showToast('Firestore sync error: ' + err.message, 'error');
+      }
+      return;
+    }
+
+    // Legacy fallback: Google Drive JSON when running GIS-only mode
+    if (window.Auth?.hasDriveAccess?.() && window.Drive) {
       this.setSyncStatus('syncing');
       try {
         this.privateData.last_sync = new Date().toISOString();
         await window.Drive.savePrivateData(this.privateData);
-        this.setSyncStatus('synced');
+        this.setSyncStatus('synced', 'drive');
       } catch (err) {
         console.error('Google Drive save error:', err);
         this.setSyncStatus('error');
       }
     } else {
       this.setSyncStatus('local');
+    }
+  }
+
+  async syncFromFirestore() {
+    const uid = window.Auth?.getUid?.();
+    if (!uid || !window.Store?.isReady?.()) return;
+
+    this.setSyncStatus('syncing');
+    try {
+      const remoteState = await window.Store.loadState(uid);
+      if (remoteState) {
+        const existingNotes = this.privateData?.historical_notes || [];
+        this.privateData = {
+          ...this.privateData,
+          ...remoteState,
+          historical_notes: existingNotes
+        };
+      } else {
+        // First sign-in: seed Firestore with current local/default data
+        await window.Store.saveState(uid, this.privateData, true);
+        if (Array.isArray(this.privateData?.historical_notes) && this.privateData.historical_notes.length > 0) {
+          await window.Store.saveNotesBatch(uid, this.privateData.historical_notes);
+        }
+        this.showToast('Initialized your private Firestore database.', 'info');
+      }
+
+      // Load historical notes subcollection
+      try {
+        const notes = await window.Store.loadNotes(uid);
+        if (notes.length > 0) {
+          this.privateData.historical_notes = notes;
+        }
+      } catch (noteErr) {
+        console.warn('Could not load notes subcollection:', noteErr);
+      }
+
+      this.saveLocalPrivateData();
+      this.setSyncStatus('synced', 'firebase');
+      this.renderAllViews();
+
+      // Subscribe to live cross-device updates (desktop ↔ smartphone PWA)
+      window.Store.subscribeState(uid, (updatedState) => {
+        this.privateData = {
+          ...this.privateData,
+          ...updatedState,
+          historical_notes: this.privateData?.historical_notes || []
+        };
+        this.saveLocalPrivateData();
+        this.renderAllViews();
+      });
+
+      // Optionally load Drive files only if we already have a cached Drive token
+      if (window.Auth.hasDriveAccess()) {
+        this.loadDriveFolderFiles();
+      }
+    } catch (err) {
+      console.error('Firestore sync failed:', err);
+      this.setSyncStatus('error');
+      this.showToast('Firestore sync failed: ' + err.message, 'warning');
     }
   }
 
@@ -134,11 +259,10 @@ class Application {
         this.saveLocalPrivateData();
         this.showToast('Synchronized with Google Drive folder.', 'success');
       } else {
-        // First time in this folder: upload local database
         await window.Drive.savePrivateData(this.privateData);
-        this.showToast(`Initialized ToDo database inside folder: "${window.Drive.folderName || 'Kreier-ToDo'}".`, 'info');
+        this.showToast(`Initialized ToDo backup inside folder: "${window.Drive.folderName || 'Kreier-ToDo'}".`, 'info');
       }
-      this.setSyncStatus('synced');
+      this.setSyncStatus('synced', 'drive');
       this.updateActiveFolderUI();
       this.renderAllViews();
       this.loadDriveFolderFiles();
@@ -149,17 +273,17 @@ class Application {
     }
   }
 
-  setSyncStatus(status) {
+  setSyncStatus(status, backend = null) {
     this.syncStatus = status;
     const badge = document.getElementById('sync-badge');
     if (!badge) return;
 
     if (status === 'syncing') {
       badge.className = 'status-badge status-syncing';
-      badge.innerHTML = '<span class="pulse-dot"></span> Syncing Drive...';
+      badge.innerHTML = '<span class="pulse-dot"></span> Syncing...';
     } else if (status === 'synced') {
       badge.className = 'status-badge status-synced';
-      badge.innerHTML = '✓ Google Drive Synced';
+      badge.innerHTML = backend === 'firebase' ? '✓ Cloud Synced' : '✓ Drive Synced';
     } else if (status === 'error') {
       badge.className = 'status-badge status-error';
       badge.innerHTML = '⚠ Sync Error';
@@ -169,20 +293,163 @@ class Application {
     }
   }
 
+  // --- Document Linking Modal (Drive Picker or Any URL) ---
+  openLinkDocModal(kind, itemId) {
+    const data = this.getPrivateData();
+    const list = kind === 'recurring' ? data?.recurring_tasks : data?.active_tasks;
+    const item = list?.find(x => x.id === itemId);
+    if (!item) return;
+
+    this.linkModalTarget = { kind, id: itemId };
+    const modal = document.getElementById('link-doc-modal');
+    if (!modal) return;
+
+    const titleEl = document.getElementById('link-doc-target-name');
+    if (titleEl) titleEl.textContent = item.title;
+
+    const urlInput = document.getElementById('link-doc-url');
+    const nameInput = document.getElementById('link-doc-title');
+    if (urlInput) urlInput.value = '';
+    if (nameInput) nameInput.value = '';
+
+    this.renderLinkModalExisting();
+    modal.classList.add('active');
+  }
+
+  closeLinkDocModal() {
+    const modal = document.getElementById('link-doc-modal');
+    if (modal) modal.classList.remove('active');
+    this.linkModalTarget = null;
+  }
+
+  renderLinkModalExisting() {
+    const container = document.getElementById('link-doc-existing');
+    if (!container || !this.linkModalTarget) return;
+
+    const data = this.getPrivateData();
+    const list = this.linkModalTarget.kind === 'recurring' ? data?.recurring_tasks : data?.active_tasks;
+    const item = list?.find(x => x.id === this.linkModalTarget.id);
+    const links = Array.isArray(item?.links) ? item.links : [];
+
+    if (links.length === 0) {
+      container.innerHTML = `<p class="text-sm text-muted">No documents linked yet.</p>`;
+      return;
+    }
+
+    container.innerHTML = links.map(l => {
+      const info = window.Drive?.classifyLink?.(l.url, l.mimeType) || { icon: '🔗', label: 'Link' };
+      const safeUrl = (l.url && (l.url.startsWith('https://') || l.url.startsWith('http://'))) ? this.escapeHtml(l.url) : '#';
+      return `
+        <div class="linked-doc-list-item">
+          <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="file-title">
+            ${info.icon} ${this.escapeHtml(l.title || info.label)}
+          </a>
+          <button type="button" class="btn btn-xs btn-ghost text-danger" onclick="App.removeLinkFromModal('${l.id}')">Remove</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  addLinkFromModal() {
+    if (!this.linkModalTarget) return;
+    const urlInput = document.getElementById('link-doc-url');
+    const nameInput = document.getElementById('link-doc-title');
+    const rawUrl = urlInput ? urlInput.value.trim() : '';
+    const customTitle = nameInput ? nameInput.value.trim() : '';
+
+    if (!rawUrl || !(rawUrl.startsWith('https://') || rawUrl.startsWith('http://'))) {
+      this.showToast('Please paste a valid https:// or http:// link.', 'warning');
+      return;
+    }
+
+    const info = window.Drive?.classifyLink?.(rawUrl) || { label: 'Link' };
+    const linkObj = {
+      url: rawUrl,
+      title: customTitle || info.label,
+      source: info.isDrive ? 'drive' : 'url'
+    };
+
+    if (this.linkModalTarget.kind === 'recurring') {
+      window.Recurring?.addTaskLink(this.linkModalTarget.id, linkObj);
+    } else {
+      window.Tasks?.addTaskLink(this.linkModalTarget.id, linkObj);
+    }
+
+    if (urlInput) urlInput.value = '';
+    if (nameInput) nameInput.value = '';
+    this.renderLinkModalExisting();
+    this.showToast('Document linked.', 'success');
+  }
+
+  pickDriveDocForModal() {
+    if (!this.linkModalTarget) return;
+    const target = { ...this.linkModalTarget };
+    window.Drive?.openFilePicker((picked) => {
+      const linkObj = {
+        title: picked.title,
+        url: picked.url,
+        mimeType: picked.mimeType,
+        driveFileId: picked.id,
+        source: 'drive'
+      };
+      if (target.kind === 'recurring') {
+        window.Recurring?.addTaskLink(target.id, linkObj);
+      } else {
+        window.Tasks?.addTaskLink(target.id, linkObj);
+      }
+      this.renderLinkModalExisting();
+      this.showToast(`✓ Linked "${picked.title}" from Google Drive.`, 'success');
+    });
+  }
+
+  removeLinkFromModal(linkId) {
+    if (!this.linkModalTarget) return;
+    if (this.linkModalTarget.kind === 'recurring') {
+      window.Recurring?.removeTaskLink(this.linkModalTarget.id, linkId);
+    } else {
+      window.Tasks?.removeTaskLink(this.linkModalTarget.id, linkId);
+    }
+    this.renderLinkModalExisting();
+  }
+
+  linkDriveFileToActiveTask(fileId) {
+    const file = this.driveFiles.find(f => f.id === fileId);
+    if (!file || !file.webViewLink) return;
+    const tasks = this.getPrivateData()?.active_tasks || [];
+    if (tasks.length === 0) {
+      this.showToast('Create a task first, then link this document to it.', 'info');
+      return;
+    }
+    const listStr = tasks.slice(0, 10).map((t, i) => `${i + 1}. ${t.title}`).join('\n');
+    const choice = prompt(`Link "${file.name}" to which task?\nEnter number (1-${Math.min(10, tasks.length)}):\n\n${listStr}`);
+    const idx = parseInt(choice, 10) - 1;
+    if (isNaN(idx) || idx < 0 || idx >= tasks.length) return;
+
+    window.Tasks?.addTaskLink(tasks[idx].id, {
+      title: file.name,
+      url: file.webViewLink,
+      mimeType: file.mimeType,
+      driveFileId: file.id,
+      source: 'drive'
+    });
+    this.showToast(`✓ Linked "${file.name}" to "${tasks[idx].title}".`, 'success');
+  }
+
   // --- Active Folder UI & Folder Picker ---
   updateActiveFolderUI() {
     const signedIn = window.Auth?.isSignedIn();
+    const hasDrive = window.Auth?.hasDriveAccess?.();
     const folderName = window.Drive?.folderName || localStorage.getItem(window.CONFIG.STORAGE_KEYS.FOLDER_NAME) || 'Kreier-ToDo';
     const folderId = window.Drive?.folderId || localStorage.getItem(window.CONFIG.STORAGE_KEYS.FOLDER_ID);
     const folderUrl = window.Drive?.folderUrl || (folderId ? `https://drive.google.com/drive/folders/${folderId}` : null);
 
     const folderPill = document.getElementById('active-folder-pill');
     if (folderPill) {
-      if (signedIn) {
+      if (signedIn && hasDrive) {
         folderPill.style.display = 'inline-flex';
         folderPill.innerHTML = `
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-          <span>Folder: <strong>${this.escapeHtml(folderName)}</strong></span>
+          <span>Drive: <strong>${this.escapeHtml(folderName)}</strong></span>
           <button class="btn btn-xs btn-ghost" onclick="App.openFolderPickerModal()" title="Change Google Drive Folder">Change</button>
         `;
       } else {
@@ -197,17 +464,18 @@ class Application {
           <div class="folder-header-details">
             <div class="folder-title-row">
               <span class="folder-name-title">📁 ${this.escapeHtml(folderName)}</span>
-              <span class="badge badge-success">Active Storage Root</span>
+              <span class="badge ${hasDrive ? 'badge-success' : 'badge-warning'}">${hasDrive ? 'Drive Connected' : 'Reconnect Drive to Browse'}</span>
             </div>
             <div class="folder-meta-row">
-              ${folderId ? `<span>Folder ID: <code>${folderId}</code></span>` : ''}
+              ${folderId ? `<span>Folder ID: <code>${this.escapeHtml(folderId)}</code></span>` : ''}
               ${folderUrl ? `<span>• <a href="${folderUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);">Open in Google Drive ↗</a></span>` : ''}
             </div>
             <p class="text-sm text-muted" style="margin-top: 0.35rem;">
-              The app operates <strong>exclusively inside this folder</strong>. All tasks, JSON database, receipts, and imported notes are kept here.
+              Tasks and links are saved in <strong>Cloud Firestore</strong> (always synced). Connect Google Drive here to upload receipts, browse files, or pick existing documents to link directly onto tasks.
             </p>
           </div>
           <div class="btn-group-sm">
+            ${!hasDrive ? `<button class="btn btn-primary btn-sm" onclick="App.reconnectDrive()">Reconnect Drive</button>` : ''}
             <button class="btn btn-secondary btn-sm" onclick="App.openFolderPickerModal()">
               📂 Switch / Select Folder
             </button>
@@ -216,7 +484,7 @@ class Application {
       } else {
         driveInfoCard.innerHTML = `
           <div>
-            <p><strong>Connect to Google Drive:</strong> Sign in with Google above to choose or create a dedicated folder for your ToDo files.</p>
+            <p><strong>Connect to Google Drive:</strong> Sign in with Google above to pick documents, link them to tasks, and upload receipts to your Drive folder.</p>
           </div>
           <button class="btn btn-primary btn-sm" onclick="Auth.signIn()">Sign In</button>
         `;
@@ -224,10 +492,19 @@ class Application {
     }
   }
 
+  async reconnectDrive() {
+    try {
+      await window.Auth?.ensureDriveToken?.();
+      this.updateActiveFolderUI();
+      await this.loadDriveFolderFiles();
+    } catch (err) {
+      this.showToast(err.message || 'Could not reconnect Drive.', 'warning');
+    }
+  }
+
   openFolderPickerModal() {
     const modal = document.getElementById('folder-picker-modal');
     if (!modal) return;
-
     const input = document.getElementById('manual-folder-input');
     if (input) {
       input.value = window.Drive?.folderId || localStorage.getItem(window.CONFIG.STORAGE_KEYS.FOLDER_ID) || '';
@@ -254,7 +531,7 @@ class Application {
       this.closeFolderPickerModal();
       this.showToast(`✓ Connected to folder: "${folder.name}"`, 'success');
       this.updateActiveFolderUI();
-      await this.syncFromGoogleDrive();
+      await this.loadDriveFolderFiles();
     } catch (err) {
       this.showToast(err.message, 'error');
     }
@@ -273,7 +550,7 @@ class Application {
       this.closeFolderPickerModal();
       this.showToast('✓ Connected to default "Kreier-ToDo" folder.', 'success');
       this.updateActiveFolderUI();
-      await this.syncFromGoogleDrive();
+      await this.loadDriveFolderFiles();
     } catch (err) {
       this.showToast('Failed to setup default folder: ' + err.message, 'error');
     }
@@ -284,6 +561,16 @@ class Application {
     if (!window.Auth?.isSignedIn() || !window.Drive) return;
     const container = document.getElementById('drive-files-container');
     if (!container) return;
+
+    if (!window.Auth.hasDriveAccess()) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <p>Your Google Drive access token expired (Firebase login stays active).</p>
+          <button class="btn btn-primary btn-sm" style="margin-top: 0.75rem;" onclick="App.reconnectDrive()">Reconnect Google Drive</button>
+        </div>
+      `;
+      return;
+    }
 
     container.innerHTML = `<div class="empty-state"><span class="pulse-dot"></span> Loading Drive files...</div>`;
 
@@ -340,13 +627,14 @@ class Application {
             <div class="file-meta">
               <span>${dateStr}</span>
               ${sizeStr ? `<span>• ${sizeStr}</span>` : ''}
-              ${isJson ? `<span class="badge badge-subtle">App Database</span>` : ''}
+              ${isJson ? `<span class="badge badge-subtle">Backup JSON</span>` : ''}
               ${isFolder ? `<span class="badge badge-subtle">Folder</span>` : ''}
               ${isMd ? `<span class="badge badge-subtle">Markdown Note</span>` : ''}
             </div>
           </div>
           <div class="file-actions">
-            ${f.webViewLink ? `<a href="${f.webViewLink}" target="_blank" class="btn btn-xs btn-ghost" title="Open in Google Drive">View</a>` : ''}
+            ${f.webViewLink && !isJson ? `<button class="btn btn-xs btn-secondary" onclick="App.linkDriveFileToActiveTask('${f.id}')" title="Attach link to a ToDo item">Link</button>` : ''}
+            ${f.webViewLink ? `<a href="${f.webViewLink}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-ghost" title="Open in Google Drive">Open</a>` : ''}
             ${!isJson ? `<button class="btn btn-xs btn-ghost text-danger" onclick="App.deleteDriveFile('${f.id}')" title="Delete">Delete</button>` : ''}
           </div>
         </div>
@@ -459,7 +747,6 @@ class Application {
 
       const applyBtn = document.getElementById('btn-apply-import');
       if (applyBtn) applyBtn.disabled = false;
-
     } catch (err) {
       if (progressBox) progressBox.style.display = 'none';
       this.showToast('Import parsing error: ' + err.message, 'error');
@@ -485,7 +772,7 @@ class Application {
         addToArchive,
         extractTasks,
         uploadToDrive,
-        driveProgressCallback: (curr, total, name) => {
+        driveProgressCallback: (curr, total) => {
           const pct = Math.round((curr / total) * 100);
           if (progressBar) progressBar.style.width = `${pct}%`;
           if (progressLabel) progressLabel.textContent = `Uploading note ${curr}/${total} to Drive "import/" folder...`;
@@ -573,13 +860,21 @@ class Application {
     const modal = document.getElementById('settings-modal');
     if (!modal) return;
 
+    const fbCfgInput = document.getElementById('setting-firebase-config');
     const clientIdInput = document.getElementById('setting-client-id');
+    const apiKeyInput = document.getElementById('setting-api-key');
     const folderInput = document.getElementById('setting-drive-folder');
     const folderIdInput = document.getElementById('setting-drive-folder-id');
 
+    if (fbCfgInput) {
+      fbCfgInput.value = localStorage.getItem(window.CONFIG.STORAGE_KEYS.FIREBASE_CONFIG) || '';
+    }
     if (clientIdInput) {
       clientIdInput.value = localStorage.getItem(window.CONFIG.STORAGE_KEYS.CLIENT_ID) || window.CONFIG.GOOGLE_CLIENT_ID || '';
-      if (highlightClientId) clientIdInput.focus();
+      if (highlightClientId && fbCfgInput) fbCfgInput.focus();
+    }
+    if (apiKeyInput) {
+      apiKeyInput.value = localStorage.getItem(window.CONFIG.STORAGE_KEYS.API_KEY) || window.CONFIG.GOOGLE_API_KEY || '';
     }
     if (folderInput) {
       folderInput.value = window.CONFIG.DRIVE_FOLDER_NAME;
@@ -596,10 +891,27 @@ class Application {
     if (modal) modal.classList.remove('active');
   }
 
-  saveSettings() {
-    const clientId = document.getElementById('setting-client-id').value.trim();
-    const folder = document.getElementById('setting-drive-folder').value.trim();
+  async saveSettings() {
+    const fbCfgRaw = document.getElementById('setting-firebase-config')?.value.trim() || '';
+    const clientId = document.getElementById('setting-client-id')?.value.trim() || '';
+    const apiKey = document.getElementById('setting-api-key')?.value.trim() || '';
+    const folder = document.getElementById('setting-drive-folder')?.value.trim() || '';
     const folderId = document.getElementById('setting-drive-folder-id')?.value.trim() || '';
+
+    if (fbCfgRaw) {
+      try {
+        const parsed = JSON.parse(fbCfgRaw);
+        if (!parsed.apiKey || !parsed.projectId) {
+          throw new Error('Must include apiKey and projectId.');
+        }
+        localStorage.setItem(window.CONFIG.STORAGE_KEYS.FIREBASE_CONFIG, JSON.stringify(parsed));
+      } catch (e) {
+        this.showToast('Invalid Firebase config JSON: ' + e.message, 'error');
+        return;
+      }
+    } else {
+      localStorage.removeItem(window.CONFIG.STORAGE_KEYS.FIREBASE_CONFIG);
+    }
 
     if (clientId) {
       localStorage.setItem(window.CONFIG.STORAGE_KEYS.CLIENT_ID, clientId);
@@ -607,6 +919,14 @@ class Application {
     } else {
       localStorage.removeItem(window.CONFIG.STORAGE_KEYS.CLIENT_ID);
       window.CONFIG.GOOGLE_CLIENT_ID = '';
+    }
+
+    if (apiKey) {
+      localStorage.setItem(window.CONFIG.STORAGE_KEYS.API_KEY, apiKey);
+      window.CONFIG.GOOGLE_API_KEY = apiKey;
+    } else {
+      localStorage.removeItem(window.CONFIG.STORAGE_KEYS.API_KEY);
+      window.CONFIG.GOOGLE_API_KEY = '';
     }
 
     if (folder) {
@@ -624,7 +944,12 @@ class Application {
     }
 
     this.closeSettingsModal();
-    this.showToast('Settings saved. Re-initializing Google auth...', 'success');
+    this.showToast('Settings saved. Reloading auth...', 'success');
+
+    if (fbCfgRaw && !window.Store?.isReady?.()) {
+      const ok = await window.Store?.init?.();
+      if (ok) window.Auth?.initFirebaseAuth();
+    }
     window.Auth?.initGis();
   }
 
@@ -644,7 +969,7 @@ class Application {
     if (!fileInput.files || fileInput.files.length === 0) return;
     const file = fileInput.files[0];
     const reader = new FileReader();
-    reader.onload = (e) => {
+    reader.onload = async (e) => {
       try {
         const parsed = JSON.parse(e.target.result);
         if (parsed.recurring_tasks || parsed.active_tasks || parsed.historical_notes) {
@@ -652,7 +977,10 @@ class Application {
             ...this.privateData,
             ...parsed
           };
-          this.savePrivateData();
+          if (Array.isArray(parsed.historical_notes) && parsed.historical_notes.length > 0 && window.Auth?.getMode?.() === 'firebase' && window.Auth?.getUid?.()) {
+            await window.Store?.saveNotesBatch(window.Auth.getUid(), parsed.historical_notes);
+          }
+          await this.savePrivateData();
           this.renderAllViews();
           this.showToast('Backup successfully imported!', 'success');
         } else {
@@ -685,14 +1013,12 @@ class Application {
   }
 
   setupEventListeners() {
-    // Navigation Tabs
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         this.switchTab(btn.dataset.tab);
       });
     });
 
-    // Enter key for active task input
     const taskInput = document.getElementById('new-task-input');
     if (taskInput) {
       taskInput.addEventListener('keydown', (e) => {
@@ -702,7 +1028,15 @@ class Application {
       });
     }
 
-    // Modal background close
+    const linkUrlInput = document.getElementById('link-doc-url');
+    if (linkUrlInput) {
+      linkUrlInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          this.addLinkFromModal();
+        }
+      });
+    }
+
     document.querySelectorAll('.modal-overlay').forEach(overlay => {
       overlay.addEventListener('click', (e) => {
         if (e.target === overlay) {

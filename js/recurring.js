@@ -105,6 +105,20 @@ class RecurringManager {
       const isCurrentMonthView = today.getFullYear() === parseInt(year, 10) && (today.getMonth() + 1) === parseInt(month, 10);
       const isOverdue = !isPaid && isCurrentMonthView && (today.getDate() > task.due_day);
 
+      const links = Array.isArray(task.links) ? task.links : [];
+      const linksHtml = links.length > 0
+        ? `<div class="doc-links-row">
+            ${links.map(l => {
+              const info = window.Drive?.classifyLink?.(l.url, l.mimeType) || { icon: '🔗', label: 'Link' };
+              const safeUrl = this.sanitizeUrl(l.url);
+              return `<span class="doc-link-chip">
+                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" title="${this.escapeHtml(info.label + ': ' + l.url)}">${info.icon} ${this.escapeHtml(l.title || info.label)}</a>
+                <button type="button" class="doc-link-remove" onclick="Recurring.removeTaskLink('${task.id}', '${l.id}')" title="Remove link">&times;</button>
+              </span>`;
+            }).join('')}
+          </div>`
+        : '';
+
       return `
         <div class="recurring-card ${isPaid ? 'is-paid' : (isOverdue ? 'is-overdue' : '')}" data-id="${task.id}">
           <div class="recurring-main">
@@ -128,6 +142,7 @@ class RecurringManager {
                 ${task.amount ? `<span>• <strong>Amount:</strong> ${this.escapeHtml(task.amount)}</span>` : ''}
                 ${task.recipient ? `<span>• <strong>Pay to:</strong> ${this.escapeHtml(task.recipient)}</span>` : ''}
               </div>
+              ${linksHtml}
               ${isPaid && record.date ? `
                 <div class="payment-receipt-info">
                   <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -137,6 +152,9 @@ class RecurringManager {
             </div>
           </div>
           <div class="recurring-actions">
+            <button class="btn btn-sm btn-ghost" onclick="App.openLinkDocModal('recurring', '${task.id}')" title="Link Google Drive document or receipt">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+            </button>
             <button class="btn btn-sm btn-ghost" onclick="Recurring.openDetailsModal('${task.id}')" title="Edit details & payment note">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
             </button>
@@ -268,6 +286,42 @@ class RecurringManager {
     window.App?.savePrivateData();
     this.render();
     window.App?.showToast('Recurring task removed.', 'info');
+  }
+
+  addTaskLink(taskId, linkObj) {
+    const data = window.App?.getPrivateData();
+    const task = data?.recurring_tasks?.find(t => t.id === taskId);
+    if (!task || !linkObj?.url) return false;
+    if (!Array.isArray(task.links)) task.links = [];
+    task.links.push({
+      id: linkObj.id || ('lnk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+      title: linkObj.title || linkObj.url,
+      url: linkObj.url,
+      mimeType: linkObj.mimeType || '',
+      source: linkObj.source || 'url',
+      driveFileId: linkObj.driveFileId || null
+    });
+    window.App?.savePrivateData();
+    this.render();
+    return true;
+  }
+
+  removeTaskLink(taskId, linkId) {
+    const data = window.App?.getPrivateData();
+    const task = data?.recurring_tasks?.find(t => t.id === taskId);
+    if (!task || !Array.isArray(task.links)) return;
+    task.links = task.links.filter(l => l.id !== linkId);
+    window.App?.savePrivateData();
+    this.render();
+  }
+
+  sanitizeUrl(url) {
+    if (!url || typeof url !== 'string') return '#';
+    const trimmed = url.trim();
+    if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
+      return this.escapeHtml(trimmed);
+    }
+    return '#';
   }
 
   prevMonth() {
