@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T09:51:59.824815+00:00",
+  "updated_at": "2026-12-21T15:26:10.712920+00:00",
   "historical_start_date": "2018-03-07",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
@@ -440,6 +440,14 @@
     "followers": 39,
     "recent_active_repos": [
       {
+        "name": "managing-state",
+        "html_url": "https://github.com/kreier/managing-state",
+        "description": "Unit 2: Managing State",
+        "updated_at": "2026-12-21T10:18:34Z",
+        "stars": 0,
+        "language": "Python"
+      },
+      {
         "name": "micro-repl",
         "html_url": "https://github.com/kreier/micro-repl",
         "description": "A MicroPython IDE for Mobile, Desktop and the Web",
@@ -510,14 +518,6 @@
         "updated_at": "2026-12-18T02:10:02Z",
         "stars": 0,
         "language": "Other"
-      },
-      {
-        "name": "fs",
-        "html_url": "https://github.com/kreier/fs",
-        "description": "A scripture and comment to discuss for a field service meeting. Multi-language.",
-        "updated_at": "2026-12-17T07:31:48Z",
-        "stars": 0,
-        "language": "JavaScript"
       }
     ]
   },
