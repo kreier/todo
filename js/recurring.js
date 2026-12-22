@@ -18,59 +18,111 @@ class RecurringManager {
     this.render();
   }
 
+  buildMonthlyHistory(startYM, endPaidYM, doneDay = 10, note = 'Completed on schedule', pendingMonths = ['2026-11']) {
+    const history = {};
+    let [y, m] = startYM.split('-').map(Number);
+    const [endY, endM] = endPaidYM.split('-').map(Number);
+
+    while (y < endY || (y === endY && m <= endM)) {
+      const ym = `${y}-${String(m).padStart(2, '0')}`;
+      history[ym] = {
+        status: 'paid',
+        date: `${ym}-${String(doneDay).padStart(2, '0')}`,
+        note
+      };
+      m += 1;
+      if (m > 12) {
+        m = 1;
+        y += 1;
+      }
+    }
+
+    for (const pm of pendingMonths) {
+      if (!history[pm]) {
+        history[pm] = { status: 'pending', date: null, note: '' };
+      }
+    }
+    return history;
+  }
+
   getDefaultRecurringTasks() {
     return [
       {
-        id: 'rec-rent',
+        id: 'rec-apt-rent',
         title: 'Apartment Rent',
-        category: 'Living',
-        amount: '1,200 €',
+        category: 'Apartment',
+        kind: 'bill',
+        amount: '',
         due_day: 1,
         frequency: 'monthly',
-        recipient: 'Landlord / Property Manager',
-        history: {
-          '2026-11': { status: 'paid', date: '2026-11-01', note: 'Bank transfer confirmed #TRX8921' },
-          '2026-10': { status: 'paid', date: '2026-10-01', note: 'Paid on schedule' },
-          '2026-09': { status: 'paid', date: '2026-09-01', note: 'Paid on schedule' }
-        }
+        recipient: 'Landlord',
+        history: this.buildMonthlyHistory('2021-04', '2026-11', 1, 'Paid on the 1st of the month', [])
       },
       {
-        id: 'rec-maintenance',
-        title: 'Building Maintenance Fee',
-        category: 'Living',
-        amount: '150 €',
+        id: 'rec-apt-electricity',
+        title: 'Apartment Electricity',
+        category: 'Apartment',
+        kind: 'bill',
+        amount: '',
         due_day: 5,
         frequency: 'monthly',
-        recipient: 'HOA / Building Admin',
-        history: {
-          '2026-11': { status: 'pending', date: null, note: '' },
-          '2026-10': { status: 'paid', date: '2026-10-04', note: 'Direct debit' }
-        }
+        recipient: 'Electricity Utility',
+        history: this.buildMonthlyHistory('2021-04', '2026-10', 5, 'Paid on the 5th of the month', ['2026-11'])
       },
       {
-        id: 'rec-internet',
-        title: 'High-Speed Internet & Fiber',
-        category: 'Utilities',
-        amount: '39.99 €',
-        due_day: 15,
+        id: 'rec-apt-water',
+        title: 'Apartment Water',
+        category: 'Apartment',
+        kind: 'bill',
+        amount: '',
+        due_day: 5,
         frequency: 'monthly',
-        recipient: 'ISP Provider',
-        history: {
-          '2026-11': { status: 'pending', date: null, note: '' },
-          '2026-10': { status: 'paid', date: '2026-10-14', note: 'Auto-charged' }
-        }
+        recipient: 'Water Utility',
+        history: this.buildMonthlyHistory('2021-04', '2026-10', 5, 'Paid on the 5th of the month', ['2026-11'])
       },
       {
-        id: 'rec-electricity',
-        title: 'Electricity & Utilities',
-        category: 'Utilities',
-        amount: '85 €',
-        due_day: 20,
+        id: 'rec-apt-internet',
+        title: 'Apartment Internet',
+        category: 'Apartment',
+        kind: 'bill',
+        amount: '',
+        due_day: 5,
         frequency: 'monthly',
-        recipient: 'Power Company',
-        history: {
-          '2026-11': { status: 'pending', date: null, note: '' }
-        }
+        recipient: 'ISP',
+        history: this.buildMonthlyHistory('2021-04', '2027-02', 5, 'Prepaid through February 2027', [])
+      },
+      {
+        id: 'rec-apt-management',
+        title: 'Apartment Management Fee',
+        category: 'Apartment',
+        kind: 'bill',
+        amount: '',
+        due_day: 5,
+        frequency: 'monthly',
+        recipient: 'Building Management',
+        history: this.buildMonthlyHistory('2021-04', '2026-10', 5, 'Paid on the 5th of the month', ['2026-11'])
+      },
+      {
+        id: 'rec-accounting-oc',
+        title: 'Accounting — Operating Committee (OC)',
+        category: 'Accounting',
+        kind: 'task',
+        amount: '',
+        due_day: 10,
+        frequency: 'monthly',
+        recipient: 'Operating Committee (OC)',
+        history: this.buildMonthlyHistory('2025-03', '2026-10', 10, 'Usually completed around the 10th', ['2026-11'])
+      },
+      {
+        id: 'rec-accounting-tt',
+        title: 'Accounting — Trung Tam (TT)',
+        category: 'Accounting',
+        kind: 'task',
+        amount: '',
+        due_day: 10,
+        frequency: 'monthly',
+        recipient: 'Trung Tam (TT)',
+        history: this.buildMonthlyHistory('2025-03', '2026-10', 10, 'Usually completed around the 10th', ['2026-11'])
       }
     ];
   }
@@ -119,11 +171,16 @@ class RecurringManager {
           </div>`
         : '';
 
+      const isTask = task.kind === 'task';
+      const doneLabel = isTask ? 'Done' : 'Paid';
+      const doneVerb = isTask ? 'Completed on' : 'Paid on';
+      const recipientLabel = isTask ? 'For' : 'Pay to';
+
       return `
         <div class="recurring-card ${isPaid ? 'is-paid' : (isOverdue ? 'is-overdue' : '')}" data-id="${task.id}">
           <div class="recurring-main">
             <button class="status-toggle-btn ${isPaid ? 'btn-paid' : 'btn-pending'}" 
-                    title="${isPaid ? 'Click to mark pending' : 'Click to mark paid'}"
+                    title="${isPaid ? 'Click to mark pending' : `Click to mark ${doneLabel.toLowerCase()}`}"
                     onclick="Recurring.togglePaidStatus('${task.id}')">
               ${isPaid 
                 ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>' 
@@ -133,20 +190,20 @@ class RecurringManager {
               <div class="recurring-title-row">
                 <span class="recurring-title">${this.escapeHtml(task.title)}</span>
                 <span class="badge ${isPaid ? 'badge-success' : (isOverdue ? 'badge-danger' : 'badge-warning')}">
-                  ${isPaid ? 'Paid' : (isOverdue ? 'Overdue' : 'Pending')}
+                  ${isPaid ? doneLabel : (isOverdue ? 'Overdue' : 'Pending')}
                 </span>
                 ${task.category ? `<span class="badge badge-subtle">${this.escapeHtml(task.category)}</span>` : ''}
               </div>
               <div class="recurring-meta">
                 <span><strong>Due:</strong> Day ${task.due_day} of month</span>
                 ${task.amount ? `<span>• <strong>Amount:</strong> ${this.escapeHtml(task.amount)}</span>` : ''}
-                ${task.recipient ? `<span>• <strong>Pay to:</strong> ${this.escapeHtml(task.recipient)}</span>` : ''}
+                ${task.recipient ? `<span>• <strong>${recipientLabel}:</strong> ${this.escapeHtml(task.recipient)}</span>` : ''}
               </div>
               ${linksHtml}
               ${isPaid && record.date ? `
                 <div class="payment-receipt-info">
                   <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Paid on ${record.date} ${record.note ? `— <em>${this.escapeHtml(record.note)}</em>` : ''}</span>
+                  <span>${doneVerb} ${record.date} ${record.note ? `— <em>${this.escapeHtml(record.note)}</em>` : ''}</span>
                 </div>
               ` : ''}
             </div>
@@ -169,7 +226,7 @@ class RecurringManager {
     // Update progress summary
     const pct = totalCount > 0 ? Math.round((paidCount / totalCount) * 100) : 0;
     if (progressFill) progressFill.style.width = `${pct}%`;
-    if (progressText) progressText.textContent = `${paidCount} of ${totalCount} bills confirmed paid (${pct}%)`;
+    if (progressText) progressText.textContent = `${paidCount} of ${totalCount} items completed (${pct}%)`;
   }
 
   togglePaidStatus(taskId) {
@@ -183,6 +240,7 @@ class RecurringManager {
     const currentYM = this.selectedYearMonth;
     const current = task.history[currentYM] || { status: 'pending', date: null, note: '' };
 
+    const doneWord = task.kind === 'task' ? 'done' : 'paid';
     if (current.status === 'paid') {
       task.history[currentYM] = { status: 'pending', date: null, note: '' };
       window.App?.showToast(`Marked "${task.title}" as pending.`, 'info');
@@ -191,9 +249,9 @@ class RecurringManager {
       task.history[currentYM] = {
         status: 'paid',
         date: todayIso,
-        note: current.note || 'Confirmed paid in browser'
+        note: current.note || `Marked ${doneWord} in browser`
       };
-      window.App?.showToast(`✓ Marked "${task.title}" as paid!`, 'success');
+      window.App?.showToast(`✓ Marked "${task.title}" as ${doneWord}!`, 'success');
     }
 
     window.App?.savePrivateData();

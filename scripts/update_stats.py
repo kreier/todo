@@ -91,31 +91,29 @@ def update_statistics():
 
     now_iso = datetime.now(timezone.utc).isoformat()
 
-    # Monthly task history
-    monthly_history = existing_data.get("monthly_task_history")
-    if not monthly_history or len(monthly_history) < 20:
-        monthly_history = generate_monthly_history(2018, 3)
+    # Preserve real monthly task history without fabricating synthetic entries
+    monthly_history = existing_data.get("monthly_task_history") or []
 
     # Calculate metrics
     total_completed = sum(item["completed"] for item in monthly_history)
     months_count = max(len(monthly_history), 1)
-    avg_per_month = round(total_completed / months_count, 1)
+    avg_per_month = round(total_completed / months_count, 1) if monthly_history else 0.0
 
-    # Open emails / project needs updates can be read from existing or defaults
+    # Open emails / project needs updates read from existing or zeroed
     existing_metrics = existing_data.get("metrics", {})
 
     output = {
         "updated_at": now_iso,
-        "historical_start_date": "2018-03-07",
+        "historical_start_date": existing_data.get("historical_start_date", "2021-04-01"),
         "description": "Public aggregated statistics for kreier.github.io/todo",
         "metrics": {
             "total_tasks_completed": total_completed,
             "average_tasks_per_month": avg_per_month,
             "github_public_repos": public_repos_count,
-            "emails_answered_this_month": existing_metrics.get("emails_answered_this_month", 58),
-            "current_open_emails": existing_metrics.get("current_open_emails", 3),
-            "active_projects": existing_metrics.get("active_projects", 6),
-            "projects_needing_update": existing_metrics.get("projects_needing_update", 2)
+            "emails_answered_this_month": existing_metrics.get("emails_answered_this_month", 0),
+            "current_open_emails": existing_metrics.get("current_open_emails", 0),
+            "active_projects": existing_metrics.get("active_projects", 1),
+            "projects_needing_update": existing_metrics.get("projects_needing_update", 0)
         },
         "monthly_task_history": monthly_history,
         "github_stats": {
@@ -125,13 +123,10 @@ def update_statistics():
             "followers": followers,
             "recent_active_repos": recent_repos
         },
-        "categories_distribution": existing_data.get("categories_distribution", {
-            "Recurring / Bills": 340,
-            "Code & GitHub Projects": 520,
-            "Email & Correspondence": 410,
-            "Home & Organization": 210
-        })
+        "categories_distribution": existing_data.get("categories_distribution", {})
     }
+    if "drive_sync" in existing_data:
+        output["drive_sync"] = existing_data["drive_sync"]
 
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     with open(DATA_PATH, "w", encoding="utf-8") as f:

@@ -52,30 +52,25 @@ class StatsManager {
   getFallbackStats() {
     return {
       updated_at: new Date().toISOString(),
-      historical_start_date: "2018-03-07",
+      historical_start_date: "2021-04-01",
       metrics: {
-        total_tasks_completed: 2393,
-        average_tasks_per_month: 22.8,
-        github_public_repos: 215,
-        emails_answered_this_month: 58,
-        current_open_emails: 3,
-        active_projects: 6,
-        projects_needing_update: 2
+        total_tasks_completed: 0,
+        average_tasks_per_month: 0,
+        github_public_repos: 0,
+        emails_answered_this_month: 0,
+        current_open_emails: 0,
+        active_projects: 1,
+        projects_needing_update: 0
       },
       monthly_task_history: [],
       github_stats: {
         user: "kreier",
-        public_repos: 215,
-        total_stars: 45,
-        followers: 12,
+        public_repos: 0,
+        total_stars: 0,
+        followers: 0,
         recent_active_repos: []
       },
-      categories_distribution: {
-        "Recurring & Bills": 340,
-        "Code & GitHub Projects": 520,
-        "Email & Correspondence": 410,
-        "Home & Maintenance": 210
-      }
+      categories_distribution: {}
     };
   }
 
@@ -88,12 +83,12 @@ class StatsManager {
       if (el) el.textContent = typeof val === 'number' ? val.toLocaleString() : val;
     };
 
-    setVal('kpi-total-tasks', m.total_tasks_completed || '2,393');
-    setVal('kpi-avg-tasks', m.average_tasks_per_month || '22.8');
-    setVal('kpi-github-repos', m.github_public_repos || this.data.github_stats?.public_repos || '215');
-    setVal('kpi-emails-answered', m.emails_answered_this_month || '58');
-    setVal('kpi-open-emails', m.current_open_emails ?? '3');
-    setVal('kpi-projects-update', m.projects_needing_update ?? '2');
+    setVal('kpi-total-tasks', m.total_tasks_completed ?? 0);
+    setVal('kpi-avg-tasks', m.average_tasks_per_month ?? 0);
+    setVal('kpi-github-repos', m.github_public_repos ?? this.data.github_stats?.public_repos ?? 0);
+    setVal('kpi-emails-answered', m.emails_answered_this_month ?? 0);
+    setVal('kpi-open-emails', m.current_open_emails ?? 0);
+    setVal('kpi-projects-update', m.projects_needing_update ?? 0);
 
     const updateTimeEl = document.getElementById('stats-updated-time');
     if (updateTimeEl && this.data.updated_at) {
@@ -190,15 +185,10 @@ class StatsManager {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
-    const catData = this.data.categories_distribution || {
-      "Recurring / Bills": 340,
-      "Projects / Code": 520,
-      "Emails & Communication": 410,
-      "Personal & Chores": 210
-    };
-
+    const catData = this.data.categories_distribution || {};
     const labels = Object.keys(catData);
     const values = Object.values(catData);
+    if (labels.length === 0) return;
 
     if (this.categoryChartInstance) {
       this.categoryChartInstance.destroy();

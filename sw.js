@@ -9,7 +9,7 @@
  * Background Google Drive folder access runs in GitHub Actions via a Service Account secret.
  */
 
-const CACHE_NAME = 'kreier-todo-shell-v3';
+const CACHE_NAME = 'kreier-todo-shell-v5';
 const APP_SHELL = [
   './',
   './index.html',

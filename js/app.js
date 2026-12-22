@@ -8,6 +8,7 @@ class Application {
   constructor() {
     this.privateData = null;
     this.activeTab = 'stats';
+    this.userSelectedTab = false;
     this.syncStatus = 'idle'; // 'local', 'syncing', 'synced', 'error'
     this.driveFiles = [];
     this.pendingImportResult = null;
@@ -44,6 +45,9 @@ class Application {
     window.Auth?.onAuthChange(async ({ signedIn, user, mode }) => {
       this.updateAuthUI(signedIn, user, mode);
       this.updateActiveFolderUI();
+      if (signedIn && !this.userSelectedTab) {
+        this.switchTab('tasks', false);
+      }
       if (signedIn && mode === 'firebase') {
         await this.syncFromFirestore();
       } else if (signedIn && mode === 'gis') {
@@ -280,16 +284,17 @@ class Application {
 
     if (status === 'syncing') {
       badge.className = 'status-badge status-syncing';
-      badge.innerHTML = '<span class="pulse-dot"></span> Syncing...';
+      badge.innerHTML = '<span class="pulse-dot"></span> Syncing';
     } else if (status === 'synced') {
       badge.className = 'status-badge status-synced';
-      badge.innerHTML = backend === 'firebase' ? '✓ Cloud Synced' : '✓ Drive Synced';
+      badge.innerHTML = '✓ Synced';
+      badge.title = backend === 'firebase' ? 'Synced with Cloud Firestore' : 'Synced with Google Drive';
     } else if (status === 'error') {
       badge.className = 'status-badge status-error';
-      badge.innerHTML = '⚠ Sync Error';
+      badge.innerHTML = '⚠ Error';
     } else {
       badge.className = 'status-badge status-local';
-      badge.innerHTML = '💾 Local Mode';
+      badge.innerHTML = 'Local';
     }
   }
 
@@ -827,7 +832,8 @@ class Application {
   }
 
   // --- Views Navigation ---
-  switchTab(tabId) {
+  switchTab(tabId, userInitiated = true) {
+    if (userInitiated) this.userSelectedTab = true;
     this.activeTab = tabId;
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.tab === tabId);
@@ -964,6 +970,21 @@ class Application {
     a.click();
     URL.revokeObjectURL(url);
     this.showToast('Exported backup JSON file.', 'success');
+  }
+
+  async resetToStarterData() {
+    if (!confirm('Replace current tasks, recurring items, projects, and people with the clean real starter data? (Tip: export a JSON backup first if you want to keep anything.)')) {
+      return;
+    }
+    this.privateData = {
+      version: '2.0',
+      recurring_tasks: window.Recurring?.getDefaultRecurringTasks() || [],
+      ...(window.Tasks?.getDefaultData() || {})
+    };
+    await this.savePrivateData();
+    this.closeSettingsModal();
+    this.renderAllViews();
+    this.showToast('Reset to clean starter data.', 'success');
   }
 
   importDataJson(fileInput) {
