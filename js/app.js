@@ -20,6 +20,12 @@ class Application {
     // 1. Initialize Theme
     this.initTheme();
 
+    // Render app version in footer
+    const verEl = document.getElementById('app-version');
+    if (verEl && window.CONFIG?.APP_VERSION) {
+      verEl.textContent = `v${window.CONFIG.APP_VERSION}`;
+    }
+
     // 2. Register PWA Service Worker & install prompt
     this.initPwa();
 

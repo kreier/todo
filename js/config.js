@@ -6,6 +6,9 @@
  */
 
 const CONFIG = {
+  // App version (displayed in footer)
+  APP_VERSION: '2.1.0',
+
   // Optional Firebase Web App project ID
   FIREBASE_PROJECT_ID: 'todo-kreier',
 
