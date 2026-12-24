@@ -1,5 +1,7 @@
 # Kreier ToDo
 
+![GitHub License](https://img.shields.io/github/license/kreier/todo)
+
 > Organize recurring obligations (rent, maintenance, internet), active tasks with linked Google Drive documents, projects, email queues, and calming long-term productivity statistics (since `2018-03-07`).
 
 **Live Web Apps (same codebase, identical public view without login):**
