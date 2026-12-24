@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T09:18:47.397354+00:00",
+  "updated_at": "2026-12-24T09:36:04.105386+00:00",
   "historical_start_date": "2021-04-01",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
@@ -292,88 +292,88 @@
   "github_stats": {
     "user": "kreier",
     "public_repos": 239,
-    "total_stars": 2,
+    "total_stars": 3,
     "followers": 39,
     "recent_active_repos": [
       {
-        "name": "S-26",
-        "html_url": "https://github.com/kreier/S-26",
-        "description": "Recreate the Accounts Sheet to automate the creation.",
-        "updated_at": "2026-12-23T09:16:49Z",
+        "name": "diary",
+        "html_url": "https://github.com/kreier/diary",
+        "description": "Use simple Markdown files to create a website as diary for the last decades.",
+        "updated_at": "2026-12-23T17:11:25Z",
         "stars": 0,
-        "language": "JavaScript"
-      },
-      {
-        "name": "rc",
-        "html_url": "https://github.com/kreier/rc",
-        "description": "Remote controlled objects like quadrocopter, rover and robot arms",
-        "updated_at": "2026-12-23T08:35:56Z",
-        "stars": 0,
-        "language": "Other"
+        "language": "Mojo"
       },
       {
         "name": "photo-gc",
         "html_url": "https://github.com/kreier/photo-gc",
         "description": "Manage my 100k+ photo collection in Google Drive with photo-gc.web.app on Firebase and Google Cloud.",
-        "updated_at": "2026-12-23T08:30:38Z",
-        "stars": 0,
-        "language": "Python"
-      },
-      {
-        "name": "H3C_MAGIC_RT3000",
-        "html_url": "https://github.com/kreier/H3C_MAGIC_RT3000",
-        "description": "Updated firmware for the H3C Magic RT3000 HW-B from China Mobile to OpenWRT 21.02.7 QSDK 11.5",
-        "updated_at": "2026-12-21T21:02:20Z",
-        "stars": 1,
-        "language": "HTML"
-      },
-      {
-        "name": "projects",
-        "html_url": "https://github.com/kreier/projects",
-        "description": "Overview of my various projects with a public statistics overview and managing backend.",
-        "updated_at": "2026-12-21T17:42:36Z",
+        "updated_at": "2026-12-23T14:36:05Z",
         "stars": 0,
         "language": "JavaScript"
       },
       {
-        "name": "jetson",
-        "html_url": "https://github.com/kreier/jetson",
-        "description": "Document progress with my Jetson Nano Developer Kit A02 4GB",
-        "updated_at": "2026-12-21T16:55:33Z",
+        "name": "home-hviovn",
+        "html_url": "https://github.com/kreier/home-hviovn",
+        "description": "Landing page and docker package creation test ground.",
+        "updated_at": "2026-12-23T14:32:16Z",
+        "stars": 0,
+        "language": "Python"
+      },
+      {
+        "name": "tripitaka",
+        "html_url": "https://github.com/kreier/tripitaka",
+        "description": "Get some statistics on the text of the Tripitaka. Make it searchable for phrases.",
+        "updated_at": "2026-12-23T12:39:46Z",
+        "stars": 0,
+        "language": "Python"
+      },
+      {
+        "name": "floatwheel",
+        "html_url": "https://github.com/kreier/floatwheel",
+        "description": "DIY project similar to floatwheel and onewheel",
+        "updated_at": "2026-12-23T11:40:15Z",
+        "stars": 0,
+        "language": "C++"
+      },
+      {
+        "name": "Tanix_TX3_mini",
+        "html_url": "https://github.com/kreier/Tanix_TX3_mini",
+        "description": "Document a modern Linux on my old TV boxes.",
+        "updated_at": "2026-12-23T11:12:31Z",
         "stars": 1,
-        "language": "Shell"
+        "language": "Python"
       },
       {
-        "name": "managing-state",
-        "html_url": "https://github.com/kreier/managing-state",
-        "description": "Unit 2: Managing State",
-        "updated_at": "2026-12-21T10:18:34Z",
+        "name": "curator",
+        "html_url": "https://github.com/kreier/curator",
+        "description": "Curator app or package in docker to manage sources of information.",
+        "updated_at": "2026-12-23T11:02:14Z",
         "stars": 0,
         "language": "Python"
       },
       {
-        "name": "micro-repl",
-        "html_url": "https://github.com/kreier/micro-repl",
-        "description": "A MicroPython IDE for Mobile, Desktop and the Web",
-        "updated_at": "2026-12-21T09:14:16Z",
+        "name": "pks",
+        "html_url": "https://github.com/kreier/pks",
+        "description": "Personal Knowledge System - a local second brain.",
+        "updated_at": "2026-12-23T10:55:55Z",
         "stars": 0,
-        "language": "Kotlin"
+        "language": "Python"
       },
       {
-        "name": "notes",
-        "html_url": "https://github.com/kreier/notes",
-        "description": "Second attempt on Obsidian",
-        "updated_at": "2026-12-21T08:55:36Z",
+        "name": "daniel2",
+        "html_url": "https://github.com/kreier/daniel2",
+        "description": "Create a 3D character in Blender to represent the image from Daniel 2.",
+        "updated_at": "2026-12-23T10:55:24Z",
         "stars": 0,
+        "language": "Python"
+      },
+      {
+        "name": "AI-C3",
+        "html_url": "https://github.com/kreier/AI-C3",
+        "description": "Add support for the AI-C3 development board with ESP32-C3, Neopixel, serial USB-C and direct USB-C",
+        "updated_at": "2026-12-23T10:50:34Z",
+        "stars": 2,
         "language": "Other"
-      },
-      {
-        "name": "status-api",
-        "html_url": "https://github.com/kreier/status-api",
-        "description": "Creates and monitors an api for my github projects.",
-        "updated_at": "2026-12-21T08:29:41Z",
-        "stars": 0,
-        "language": "Python"
       }
     ]
   },
@@ -386,6 +386,6 @@
     "file_count": 2,
     "folder_count": 0,
     "markdown_count": 1,
-    "last_synced_at": "2026-12-23T09:18:47.397331+00:00"
+    "last_synced_at": "2026-12-24T09:36:04.105375+00:00"
   }
 }
