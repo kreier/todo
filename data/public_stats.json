@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-24T09:36:04.105386+00:00",
+  "updated_at": "2026-12-25T09:39:12.091176+00:00",
   "historical_start_date": "2021-04-01",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
     "total_tasks_completed": 411,
     "average_tasks_per_month": 6.0,
-    "github_public_repos": 239,
+    "github_public_repos": 240,
     "emails_answered_this_month": 0,
     "current_open_emails": 0,
     "active_projects": 1,
@@ -291,10 +291,26 @@
   ],
   "github_stats": {
     "user": "kreier",
-    "public_repos": 239,
-    "total_stars": 3,
+    "public_repos": 240,
+    "total_stars": 14,
     "followers": 39,
     "recent_active_repos": [
+      {
+        "name": "prm",
+        "html_url": "https://github.com/kreier/prm",
+        "description": "Personal Relationship Management - using email, photos and social media.",
+        "updated_at": "2026-12-25T07:06:29Z",
+        "stars": 0,
+        "language": "Python"
+      },
+      {
+        "name": "timeline",
+        "html_url": "https://github.com/kreier/timeline",
+        "description": "An overview of the human history as a graph in a pdf file.",
+        "updated_at": "2026-12-24T15:54:48Z",
+        "stars": 13,
+        "language": "Python"
+      },
       {
         "name": "diary",
         "html_url": "https://github.com/kreier/diary",
@@ -358,22 +374,6 @@
         "updated_at": "2026-12-23T10:55:55Z",
         "stars": 0,
         "language": "Python"
-      },
-      {
-        "name": "daniel2",
-        "html_url": "https://github.com/kreier/daniel2",
-        "description": "Create a 3D character in Blender to represent the image from Daniel 2.",
-        "updated_at": "2026-12-23T10:55:24Z",
-        "stars": 0,
-        "language": "Python"
-      },
-      {
-        "name": "AI-C3",
-        "html_url": "https://github.com/kreier/AI-C3",
-        "description": "Add support for the AI-C3 development board with ESP32-C3, Neopixel, serial USB-C and direct USB-C",
-        "updated_at": "2026-12-23T10:50:34Z",
-        "stars": 2,
-        "language": "Other"
       }
     ]
   },
@@ -386,6 +386,6 @@
     "file_count": 2,
     "folder_count": 0,
     "markdown_count": 1,
-    "last_synced_at": "2026-12-24T09:36:04.105375+00:00"
+    "last_synced_at": "2026-12-25T09:39:12.091155+00:00"
   }
 }
