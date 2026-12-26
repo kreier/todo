@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T09:39:12.091176+00:00",
+  "updated_at": "2026-12-26T09:12:05.448447+00:00",
   "historical_start_date": "2021-04-01",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
@@ -296,6 +296,14 @@
     "followers": 39,
     "recent_active_repos": [
       {
+        "name": "bilder",
+        "html_url": "https://github.com/kreier/bilder",
+        "description": "Support tool to organize and categorize my image collection.",
+        "updated_at": "2026-12-26T04:52:55Z",
+        "stars": 0,
+        "language": "Python"
+      },
+      {
         "name": "prm",
         "html_url": "https://github.com/kreier/prm",
         "description": "Personal Relationship Management - using email, photos and social media.",
@@ -366,14 +374,6 @@
         "updated_at": "2026-12-23T11:02:14Z",
         "stars": 0,
         "language": "Python"
-      },
-      {
-        "name": "pks",
-        "html_url": "https://github.com/kreier/pks",
-        "description": "Personal Knowledge System - a local second brain.",
-        "updated_at": "2026-12-23T10:55:55Z",
-        "stars": 0,
-        "language": "Python"
       }
     ]
   },
@@ -386,6 +386,6 @@
     "file_count": 2,
     "folder_count": 0,
     "markdown_count": 1,
-    "last_synced_at": "2026-12-25T09:39:12.091155+00:00"
+    "last_synced_at": "2026-12-26T09:12:05.448428+00:00"
   }
 }
