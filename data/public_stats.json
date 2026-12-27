@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-26T09:12:05.448447+00:00",
+  "updated_at": "2026-12-27T09:35:50.813134+00:00",
   "historical_start_date": "2021-04-01",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
     "total_tasks_completed": 411,
     "average_tasks_per_month": 6.0,
-    "github_public_repos": 240,
+    "github_public_repos": 241,
     "emails_answered_this_month": 0,
     "current_open_emails": 0,
     "active_projects": 1,
@@ -291,17 +291,57 @@
   ],
   "github_stats": {
     "user": "kreier",
-    "public_repos": 240,
-    "total_stars": 14,
+    "public_repos": 241,
+    "total_stars": 21,
     "followers": 39,
     "recent_active_repos": [
+      {
+        "name": "monitor",
+        "html_url": "https://github.com/kreier/monitor",
+        "description": "Check the status of projects with their API. Check emails daily. Create a monthly report and send it per email.",
+        "updated_at": "2026-12-27T09:11:49Z",
+        "stars": 0,
+        "language": "Python"
+      },
+      {
+        "name": "T410",
+        "html_url": "https://github.com/kreier/T410",
+        "description": "Project with Raspberry Pi 1B",
+        "updated_at": "2026-12-27T09:08:52Z",
+        "stars": 1,
+        "language": "Python"
+      },
+      {
+        "name": "t-picoc3",
+        "html_url": "https://github.com/kreier/t-picoc3",
+        "description": "Toolset of programs and a UI for the T-PicoC3 running Circuitpython.",
+        "updated_at": "2026-12-27T08:54:16Z",
+        "stars": 6,
+        "language": "Python"
+      },
+      {
+        "name": "T80",
+        "html_url": "https://github.com/kreier/T80",
+        "description": "Viet's robot with solar power",
+        "updated_at": "2026-12-27T07:01:58Z",
+        "stars": 0,
+        "language": "C++"
+      },
+      {
+        "name": "AI-C3",
+        "html_url": "https://github.com/kreier/AI-C3",
+        "description": "Add support for the AI-C3 development board with ESP32-C3, Neopixel, serial USB-C and direct USB-C",
+        "updated_at": "2026-12-27T03:25:28Z",
+        "stars": 1,
+        "language": "Other"
+      },
       {
         "name": "bilder",
         "html_url": "https://github.com/kreier/bilder",
         "description": "Support tool to organize and categorize my image collection.",
-        "updated_at": "2026-12-26T04:52:55Z",
+        "updated_at": "2026-12-26T17:54:18Z",
         "stars": 0,
-        "language": "Python"
+        "language": "TypeScript"
       },
       {
         "name": "prm",
@@ -334,46 +374,6 @@
         "updated_at": "2026-12-23T14:36:05Z",
         "stars": 0,
         "language": "JavaScript"
-      },
-      {
-        "name": "home-hviovn",
-        "html_url": "https://github.com/kreier/home-hviovn",
-        "description": "Landing page and docker package creation test ground.",
-        "updated_at": "2026-12-23T14:32:16Z",
-        "stars": 0,
-        "language": "Python"
-      },
-      {
-        "name": "tripitaka",
-        "html_url": "https://github.com/kreier/tripitaka",
-        "description": "Get some statistics on the text of the Tripitaka. Make it searchable for phrases.",
-        "updated_at": "2026-12-23T12:39:46Z",
-        "stars": 0,
-        "language": "Python"
-      },
-      {
-        "name": "floatwheel",
-        "html_url": "https://github.com/kreier/floatwheel",
-        "description": "DIY project similar to floatwheel and onewheel",
-        "updated_at": "2026-12-23T11:40:15Z",
-        "stars": 0,
-        "language": "C++"
-      },
-      {
-        "name": "Tanix_TX3_mini",
-        "html_url": "https://github.com/kreier/Tanix_TX3_mini",
-        "description": "Document a modern Linux on my old TV boxes.",
-        "updated_at": "2026-12-23T11:12:31Z",
-        "stars": 1,
-        "language": "Python"
-      },
-      {
-        "name": "curator",
-        "html_url": "https://github.com/kreier/curator",
-        "description": "Curator app or package in docker to manage sources of information.",
-        "updated_at": "2026-12-23T11:02:14Z",
-        "stars": 0,
-        "language": "Python"
       }
     ]
   },
@@ -386,6 +386,6 @@
     "file_count": 2,
     "folder_count": 0,
     "markdown_count": 1,
-    "last_synced_at": "2026-12-26T09:12:05.448428+00:00"
+    "last_synced_at": "2026-12-27T09:35:50.813116+00:00"
   }
 }
