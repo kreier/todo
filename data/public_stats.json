@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T09:35:50.813134+00:00",
+  "updated_at": "2026-12-28T10:31:48.135323+00:00",
   "historical_start_date": "2021-04-01",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
     "total_tasks_completed": 411,
     "average_tasks_per_month": 6.0,
-    "github_public_repos": 241,
+    "github_public_repos": 243,
     "emails_answered_this_month": 0,
     "current_open_emails": 0,
     "active_projects": 1,
@@ -291,89 +291,89 @@
   ],
   "github_stats": {
     "user": "kreier",
-    "public_repos": 241,
-    "total_stars": 21,
+    "public_repos": 243,
+    "total_stars": 1,
     "followers": 39,
     "recent_active_repos": [
       {
-        "name": "monitor",
-        "html_url": "https://github.com/kreier/monitor",
-        "description": "Check the status of projects with their API. Check emails daily. Create a monthly report and send it per email.",
-        "updated_at": "2026-12-27T09:11:49Z",
+        "name": "nas",
+        "html_url": "https://github.com/kreier/nas",
+        "description": "Static landing page for my Synology DS216+II when I'm not at home.",
+        "updated_at": "2026-12-28T08:59:39Z",
+        "stars": 0,
+        "language": "CSS"
+      },
+      {
+        "name": "aqi",
+        "html_url": "https://github.com/kreier/aqi",
+        "description": "Measure the AQI at AISVN and publish the data",
+        "updated_at": "2026-12-28T07:19:05Z",
+        "stars": 0,
+        "language": "C++"
+      },
+      {
+        "name": "app1",
+        "html_url": "https://github.com/kreier/app1",
+        "description": "Documentation of 2021-2022 at SSIS",
+        "updated_at": "2026-12-28T07:04:20Z",
+        "stars": 0,
+        "language": "Jupyter Notebook"
+      },
+      {
+        "name": "aa2023",
+        "html_url": "https://github.com/kreier/aa2023",
+        "description": "Some snippets to fix code examples and artifacts.",
+        "updated_at": "2026-12-28T06:59:35Z",
         "stars": 0,
         "language": "Python"
       },
       {
-        "name": "T410",
-        "html_url": "https://github.com/kreier/T410",
-        "description": "Project with Raspberry Pi 1B",
-        "updated_at": "2026-12-27T09:08:52Z",
-        "stars": 1,
-        "language": "Python"
+        "name": "ar65view-svn",
+        "html_url": "https://github.com/kreier/ar65view-svn",
+        "description": "Analyse the photoemission data from the Wesphoa AR65 at the Humboldt University to Berlin.",
+        "updated_at": "2026-12-28T06:50:46Z",
+        "stars": 0,
+        "language": "Java"
       },
       {
-        "name": "t-picoc3",
-        "html_url": "https://github.com/kreier/t-picoc3",
-        "description": "Toolset of programs and a UI for the T-PicoC3 running Circuitpython.",
-        "updated_at": "2026-12-27T08:54:16Z",
-        "stars": 6,
-        "language": "Python"
+        "name": "ultrasonic",
+        "html_url": "https://github.com/kreier/ultrasonic",
+        "description": "Ultrasonic Distance Measurements with Arduino and 1602 display",
+        "updated_at": "2026-12-28T06:30:38Z",
+        "stars": 1,
+        "language": "C++"
       },
       {
         "name": "T80",
         "html_url": "https://github.com/kreier/T80",
         "description": "Viet's robot with solar power",
-        "updated_at": "2026-12-27T07:01:58Z",
+        "updated_at": "2026-12-28T06:19:19Z",
         "stars": 0,
         "language": "C++"
       },
       {
-        "name": "AI-C3",
-        "html_url": "https://github.com/kreier/AI-C3",
-        "description": "Add support for the AI-C3 development board with ESP32-C3, Neopixel, serial USB-C and direct USB-C",
-        "updated_at": "2026-12-27T03:25:28Z",
-        "stars": 1,
-        "language": "Other"
-      },
-      {
-        "name": "bilder",
-        "html_url": "https://github.com/kreier/bilder",
-        "description": "Support tool to organize and categorize my image collection.",
-        "updated_at": "2026-12-26T17:54:18Z",
+        "name": "Wificar23",
+        "html_url": "https://github.com/kreier/Wificar23",
+        "description": "Testframework for Wificar24",
+        "updated_at": "2026-12-28T06:19:17Z",
         "stars": 0,
-        "language": "TypeScript"
+        "language": "Kotlin"
       },
       {
-        "name": "prm",
-        "html_url": "https://github.com/kreier/prm",
-        "description": "Personal Relationship Management - using email, photos and social media.",
-        "updated_at": "2026-12-25T07:06:29Z",
+        "name": "vex2022",
+        "html_url": "https://github.com/kreier/vex2022",
+        "description": "The teams of 76209 at Saigon South on \"Tipping Point\"",
+        "updated_at": "2026-12-28T06:09:46Z",
         "stars": 0,
         "language": "Python"
       },
       {
-        "name": "timeline",
-        "html_url": "https://github.com/kreier/timeline",
-        "description": "An overview of the human history as a graph in a pdf file.",
-        "updated_at": "2026-12-24T15:54:48Z",
-        "stars": 13,
+        "name": "photo-diff",
+        "html_url": "https://github.com/kreier/photo-diff",
+        "description": "Compares the two indexes kreier/bilder and kreier/photo-gc of my photo library for consistency.",
+        "updated_at": "2026-12-28T04:02:10Z",
+        "stars": 0,
         "language": "Python"
-      },
-      {
-        "name": "diary",
-        "html_url": "https://github.com/kreier/diary",
-        "description": "Use simple Markdown files to create a website as diary for the last decades.",
-        "updated_at": "2026-12-23T17:11:25Z",
-        "stars": 0,
-        "language": "Mojo"
-      },
-      {
-        "name": "photo-gc",
-        "html_url": "https://github.com/kreier/photo-gc",
-        "description": "Manage my 100k+ photo collection in Google Drive with photo-gc.web.app on Firebase and Google Cloud.",
-        "updated_at": "2026-12-23T14:36:05Z",
-        "stars": 0,
-        "language": "JavaScript"
       }
     ]
   },
@@ -386,6 +386,6 @@
     "file_count": 2,
     "folder_count": 0,
     "markdown_count": 1,
-    "last_synced_at": "2026-12-27T09:35:50.813116+00:00"
+    "last_synced_at": "2026-12-28T10:31:48.135305+00:00"
   }
 }
