@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T10:31:48.135323+00:00",
+  "updated_at": "2026-12-29T10:11:33.684292+00:00",
   "historical_start_date": "2021-04-01",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
@@ -292,9 +292,17 @@
   "github_stats": {
     "user": "kreier",
     "public_repos": 243,
-    "total_stars": 1,
+    "total_stars": 2,
     "followers": 39,
     "recent_active_repos": [
+      {
+        "name": "remote",
+        "html_url": "https://github.com/kreier/remote",
+        "description": "Use a browser and BLE as a remote for your robot.",
+        "updated_at": "2026-12-28T15:22:42Z",
+        "stars": 1,
+        "language": "JavaScript"
+      },
       {
         "name": "nas",
         "html_url": "https://github.com/kreier/nas",
@@ -366,14 +374,6 @@
         "updated_at": "2026-12-28T06:09:46Z",
         "stars": 0,
         "language": "Python"
-      },
-      {
-        "name": "photo-diff",
-        "html_url": "https://github.com/kreier/photo-diff",
-        "description": "Compares the two indexes kreier/bilder and kreier/photo-gc of my photo library for consistency.",
-        "updated_at": "2026-12-28T04:02:10Z",
-        "stars": 0,
-        "language": "Python"
       }
     ]
   },
@@ -386,6 +386,6 @@
     "file_count": 2,
     "folder_count": 0,
     "markdown_count": 1,
-    "last_synced_at": "2026-12-28T10:31:48.135305+00:00"
+    "last_synced_at": "2026-12-29T10:11:33.684282+00:00"
   }
 }
