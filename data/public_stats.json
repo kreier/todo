@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-29T10:11:33.684292+00:00",
+  "updated_at": "2026-12-30T10:03:01.493406+00:00",
   "historical_start_date": "2021-04-01",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
     "total_tasks_completed": 411,
     "average_tasks_per_month": 6.0,
-    "github_public_repos": 243,
+    "github_public_repos": 244,
     "emails_answered_this_month": 0,
     "current_open_emails": 0,
     "active_projects": 1,
@@ -291,10 +291,26 @@
   ],
   "github_stats": {
     "user": "kreier",
-    "public_repos": 243,
-    "total_stars": 2,
+    "public_repos": 244,
+    "total_stars": 15,
     "followers": 39,
     "recent_active_repos": [
+      {
+        "name": "pnt-env",
+        "html_url": "https://github.com/kreier/pnt-env",
+        "description": "Landing page for environmental sensors at our PNT in THD.",
+        "updated_at": "2026-12-30T03:21:51Z",
+        "stars": 0,
+        "language": "Other"
+      },
+      {
+        "name": "googletrans-curl",
+        "html_url": "https://github.com/kreier/googletrans-curl",
+        "description": "(unofficial) Googletrans: Free and Unlimited Google translate API for Python. Translates totally free of charge.",
+        "updated_at": "2026-12-29T14:01:52Z",
+        "stars": 13,
+        "language": "Python"
+      },
       {
         "name": "remote",
         "html_url": "https://github.com/kreier/remote",
@@ -358,22 +374,6 @@
         "updated_at": "2026-12-28T06:19:19Z",
         "stars": 0,
         "language": "C++"
-      },
-      {
-        "name": "Wificar23",
-        "html_url": "https://github.com/kreier/Wificar23",
-        "description": "Testframework for Wificar24",
-        "updated_at": "2026-12-28T06:19:17Z",
-        "stars": 0,
-        "language": "Kotlin"
-      },
-      {
-        "name": "vex2022",
-        "html_url": "https://github.com/kreier/vex2022",
-        "description": "The teams of 76209 at Saigon South on \"Tipping Point\"",
-        "updated_at": "2026-12-28T06:09:46Z",
-        "stars": 0,
-        "language": "Python"
       }
     ]
   },
@@ -386,6 +386,6 @@
     "file_count": 2,
     "folder_count": 0,
     "markdown_count": 1,
-    "last_synced_at": "2026-12-29T10:11:33.684282+00:00"
+    "last_synced_at": "2026-12-30T10:03:01.493388+00:00"
   }
 }
