@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-30T10:03:01.493406+00:00",
+  "updated_at": "2026-12-31T09:56:14.970843+00:00",
   "historical_start_date": "2021-04-01",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
     "total_tasks_completed": 411,
     "average_tasks_per_month": 6.0,
-    "github_public_repos": 244,
+    "github_public_repos": 245,
     "emails_answered_this_month": 0,
     "current_open_emails": 0,
     "active_projects": 1,
@@ -291,7 +291,7 @@
   ],
   "github_stats": {
     "user": "kreier",
-    "public_repos": 244,
+    "public_repos": 245,
     "total_stars": 15,
     "followers": 39,
     "recent_active_repos": [
@@ -299,9 +299,25 @@
         "name": "pnt-env",
         "html_url": "https://github.com/kreier/pnt-env",
         "description": "Landing page for environmental sensors at our PNT in THD.",
-        "updated_at": "2026-12-30T03:21:51Z",
+        "updated_at": "2026-12-31T07:10:11Z",
         "stars": 0,
-        "language": "Other"
+        "language": "JavaScript"
+      },
+      {
+        "name": "vn-core",
+        "html_url": "https://github.com/kreier/vn-core",
+        "description": "PWA to train Vietnamese vocabulary.",
+        "updated_at": "2026-12-31T05:51:31Z",
+        "stars": 0,
+        "language": "TypeScript"
+      },
+      {
+        "name": "camera-project-3D",
+        "html_url": "https://github.com/kreier/camera-project-3D",
+        "description": "Develop a system to use the STEVAL-VL53L9 ToF 3D LIDAR camera to guide blind people.",
+        "updated_at": "2026-12-30T11:40:04Z",
+        "stars": 1,
+        "language": "JavaScript"
       },
       {
         "name": "googletrans-curl",
@@ -358,22 +374,6 @@
         "updated_at": "2026-12-28T06:50:46Z",
         "stars": 0,
         "language": "Java"
-      },
-      {
-        "name": "ultrasonic",
-        "html_url": "https://github.com/kreier/ultrasonic",
-        "description": "Ultrasonic Distance Measurements with Arduino and 1602 display",
-        "updated_at": "2026-12-28T06:30:38Z",
-        "stars": 1,
-        "language": "C++"
-      },
-      {
-        "name": "T80",
-        "html_url": "https://github.com/kreier/T80",
-        "description": "Viet's robot with solar power",
-        "updated_at": "2026-12-28T06:19:19Z",
-        "stars": 0,
-        "language": "C++"
       }
     ]
   },
@@ -386,6 +386,6 @@
     "file_count": 2,
     "folder_count": 0,
     "markdown_count": 1,
-    "last_synced_at": "2026-12-30T10:03:01.493388+00:00"
+    "last_synced_at": "2026-12-31T09:56:14.970824+00:00"
   }
 }
