@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-31T09:56:14.970843+00:00",
+  "updated_at": "2027-01-01T10:25:47.256640+00:00",
   "historical_start_date": "2021-04-01",
   "description": "Public aggregated statistics for kreier.github.io/todo",
   "metrics": {
     "total_tasks_completed": 411,
     "average_tasks_per_month": 6.0,
-    "github_public_repos": 245,
+    "github_public_repos": 246,
     "emails_answered_this_month": 0,
     "current_open_emails": 0,
     "active_projects": 1,
@@ -291,10 +291,18 @@
   ],
   "github_stats": {
     "user": "kreier",
-    "public_repos": 245,
+    "public_repos": 246,
     "total_stars": 15,
     "followers": 39,
     "recent_active_repos": [
+      {
+        "name": "catalog",
+        "html_url": "https://github.com/kreier/catalog",
+        "description": "A catalog of my repositories here and in other accounts with some statistics.",
+        "updated_at": "2027-01-01T05:25:08Z",
+        "stars": 0,
+        "language": "Python"
+      },
       {
         "name": "pnt-env",
         "html_url": "https://github.com/kreier/pnt-env",
@@ -366,14 +374,6 @@
         "updated_at": "2026-12-28T06:59:35Z",
         "stars": 0,
         "language": "Python"
-      },
-      {
-        "name": "ar65view-svn",
-        "html_url": "https://github.com/kreier/ar65view-svn",
-        "description": "Analyse the photoemission data from the Wesphoa AR65 at the Humboldt University to Berlin.",
-        "updated_at": "2026-12-28T06:50:46Z",
-        "stars": 0,
-        "language": "Java"
       }
     ]
   },
@@ -386,6 +386,6 @@
     "file_count": 2,
     "folder_count": 0,
     "markdown_count": 1,
-    "last_synced_at": "2026-12-31T09:56:14.970824+00:00"
+    "last_synced_at": "2027-01-01T10:25:47.256617+00:00"
   }
 }
